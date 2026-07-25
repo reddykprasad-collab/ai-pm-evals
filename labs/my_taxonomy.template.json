@@ -1,0 +1,28 @@
+{
+  "_instructions": "Copy to repo root as my_taxonomy.json. Delete these underscore keys. maps_to must be a planted mode code from the README table, or 'none'.",
+  "_valid_codes": [
+    "fabricated_evidence",
+    "dropped_constraint",
+    "over_consolidation",
+    "wrong_attribution",
+    "unactionable_output",
+    "schema_violation",
+    "pii_leak"
+  ],
+  "categories": [
+    {
+      "name": "Your category name",
+      "definition": "One line, specific enough that a colleague would apply it the same way",
+      "maps_to": "fabricated_evidence"
+    },
+    {
+      "name": "Another category",
+      "definition": "What you observed, not what you think caused it",
+      "maps_to": "none"
+    }
+  ],
+  "ranking": [
+    "most_frequent_mode_code",
+    "next_most_frequent"
+  ]
+}

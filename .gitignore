@@ -1,0 +1,10 @@
+# Your work, not the repo's
+my_labels.json
+my_taxonomy.json
+my_judge_prompt.md
+my_verdicts.jsonl
+
+__pycache__/
+*.pyc
+.DS_Store
+.venv/

@@ -1,0 +1,189 @@
+#!/usr/bin/env python3
+"""Validate a judge against human labels, then correct its bias.
+
+This is Lab 3. It answers the question a PM actually gets asked:
+"the judge says we pass 84% of the time, is that the real number?"
+
+Almost never. This tool computes what the real number is, and how wide the
+uncertainty band around it is.
+
+Usage:
+    python3 tools/validate_judge.py                 # use the reference judge
+    python3 tools/validate_judge.py --verdicts my_verdicts.jsonl
+
+Verdict file format, one JSON object per line:
+    {"trace_id": "T001", "result": "Pass"}
+
+Statistics implemented directly so this runs with no pip install.
+"""
+
+import argparse
+import json
+import random
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parent.parent
+KEY = REPO / "dataset" / "answer_key.jsonl"
+DEFAULT_VERDICTS = REPO / "dataset" / "judge_verdicts.jsonl"
+
+MODE = "unactionable_output"
+W = 78
+
+
+def split_ids(ids, seed=42):
+    """Train 15% / dev 45% / test 40%, stratification handled by shuffling.
+
+    Train examples are the only ones allowed inside a judge prompt. Dev is for
+    iteration. Test is looked at once, at the end.
+    """
+    ids = sorted(ids)
+    random.Random(seed).shuffle(ids)
+    n = len(ids)
+    n_train = int(n * 0.15)
+    n_dev = int(n * 0.45)
+    return ids[:n_train], ids[n_train:n_train + n_dev], ids[n_train + n_dev:]
+
+
+def confusion(pairs):
+    """pairs: list of (human, judge). Returns tp, fn, tn, fp with Pass positive."""
+    tp = sum(1 for h, j in pairs if h == "Pass" and j == "Pass")
+    fn = sum(1 for h, j in pairs if h == "Pass" and j == "Fail")
+    tn = sum(1 for h, j in pairs if h == "Fail" and j == "Fail")
+    fp = sum(1 for h, j in pairs if h == "Fail" and j == "Pass")
+    return tp, fn, tn, fp
+
+
+def rates(pairs):
+    tp, fn, tn, fp = confusion(pairs)
+    tpr = tp / (tp + fn) if (tp + fn) else 0.0
+    tnr = tn / (tn + fp) if (tn + fp) else 0.0
+    return tpr, tnr, (tp, fn, tn, fp)
+
+
+def rogan_gladen(p_obs, tpr, tnr):
+    """Correct an observed pass rate for known judge error.
+
+    theta = (p_obs + TNR - 1) / (TPR + TNR - 1)
+    Invalid when the judge is no better than a coin flip.
+    """
+    denom = tpr + tnr - 1
+    if abs(denom) < 1e-6:
+        return None
+    return min(1.0, max(0.0, (p_obs + tnr - 1) / denom))
+
+
+def bootstrap_ci(pairs, p_obs, n_boot=2000, seed=1):
+    rng = random.Random(seed)
+    n = len(pairs)
+    estimates = []
+    for _ in range(n_boot):
+        sample = [pairs[rng.randrange(n)] for _ in range(n)]
+        tpr, tnr, _ = rates(sample)
+        theta = rogan_gladen(p_obs, tpr, tnr)
+        if theta is not None:
+            estimates.append(theta)
+    if not estimates:
+        return None, None
+    estimates.sort()
+    lo = estimates[int(0.025 * len(estimates))]
+    hi = estimates[int(0.975 * len(estimates)) - 1]
+    return lo, hi
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--verdicts", default=str(DEFAULT_VERDICTS))
+    args = parser.parse_args()
+
+    vpath = Path(args.verdicts)
+    if not vpath.is_absolute():
+        vpath = REPO / vpath
+    if not vpath.exists():
+        print(f"No verdict file at {vpath}")
+        print("Generate the reference judge with: python3 tools/reference_judge.py")
+        return
+
+    key = {json.loads(l)["trace_id"]: json.loads(l) for l in KEY.open()}
+    verdicts = {}
+    for line in vpath.open():
+        v = json.loads(line)
+        verdicts[v["trace_id"]] = v["result"]
+
+    # Human label for this mode: Pass means the failure is absent.
+    human = {tid: ("Fail" if MODE in k["failures"] else "Pass") for tid, k in key.items()}
+    ids = [t for t in human if t in verdicts]
+    train, dev, test = split_ids(ids)
+
+    print("=" * W)
+    print(f"  JUDGE VALIDATION  ({MODE})")
+    print("=" * W)
+    print(f"\n  Verdicts: {vpath.name}")
+    print(f"  Splits    train {len(train)}   dev {len(dev)}   test {len(test)}")
+    print("\n  Train examples are the only ones you may put in a judge prompt.")
+    print("  Putting dev or test examples in the prompt is data leakage: the")
+    print("  judge would be graded on examples it was shown the answers to.")
+
+    for label, subset in (("DEV", dev), ("TEST", test)):
+        pairs = [(human[t], verdicts[t]) for t in subset]
+        tpr, tnr, (tp, fn, tn, fp) = rates(pairs)
+        print("\n" + "-" * W)
+        print(f"{label} SET  (n={len(subset)})")
+        print("-" * W)
+        print(f"\n              judge Pass   judge Fail")
+        print(f"  human Pass  {tp:>10}   {fn:>10}")
+        print(f"  human Fail  {fp:>10}   {tn:>10}")
+        print(f"\n  TPR  {tpr:.1%}   when a ticket is genuinely fine, judge agrees this often")
+        print(f"  TNR  {tnr:.1%}   when a ticket is genuinely bad, judge catches it this often")
+        status = "OK" if (tpr > 0.9 and tnr > 0.9) else "NEEDS WORK"
+        print(f"\n  Target is above 90% on both.  Status: {status}")
+        if tnr <= 0.9:
+            print(f"  TNR is the weak side. The judge misses {1 - tnr:.0%} of real failures.")
+            print("  A judge that misses failures makes a product look healthier than it is.")
+
+    # Disagreements on dev, which is where you are allowed to iterate.
+    print("\n" + "-" * W)
+    print("DISAGREEMENTS ON DEV  (this is where judge improvement comes from)")
+    print("-" * W)
+    misses = [(t, human[t], verdicts[t]) for t in dev if human[t] != verdicts[t]]
+    if not misses:
+        print("\n  None.")
+    for t, h, j in misses[:8]:
+        kind = "too lenient (missed a real failure)" if j == "Pass" else "too strict (flagged a fine ticket)"
+        print(f"  {t}  human={h:4s} judge={j:4s}  {kind}")
+    if len(misses) > 8:
+        print(f"  ... and {len(misses) - 8} more")
+
+    # The payoff: what the raw number hides.
+    test_pairs = [(human[t], verdicts[t]) for t in test]
+    tpr_t, tnr_t, _ = rates(test_pairs)
+    unlabeled = [t for t in ids if t not in test]
+    p_obs = sum(1 for t in unlabeled if verdicts[t] == "Pass") / len(unlabeled)
+    theta = rogan_gladen(p_obs, tpr_t, tnr_t)
+    lo, hi = bootstrap_ci(test_pairs, p_obs)
+
+    print("\n" + "=" * W)
+    print("  WHAT YOU REPORT TO YOUR TEAM")
+    print("=" * W)
+    print(f"\n  Raw judge pass rate:        {p_obs:.1%}")
+    if theta is not None:
+        print(f"  Bias-corrected true rate:   {theta:.1%}")
+        if lo is not None:
+            print(f"  95% confidence interval:    {lo:.1%} to {hi:.1%}")
+        delta = (theta - p_obs) * 100
+        print(f"\n  The raw number is biased by {abs(delta):.1f} points, because the judge")
+        print("  has known error rates. Correcting for TPR and TNR removes that bias.")
+        if lo is not None:
+            width = (hi - lo) * 100
+            print(f"\n  The larger point is the width: {width:.0f} percentage points.")
+            print(f"  On this sample size, 'we pass {theta:.0%}' really means 'somewhere")
+            print(f"  between {lo:.0%} and {hi:.0%}'. If your ship threshold sits inside")
+            print("  that band, you do not have the evidence to make the call yet.")
+            print("  The fix is more labeled data, not a more confident sentence.")
+    else:
+        print("  Correction invalid: this judge is no better than random.")
+
+    print("\n  Next: labs/04-ship-gate.md turns this into a release decision.\n")
+
+
+if __name__ == "__main__":
+    main()
