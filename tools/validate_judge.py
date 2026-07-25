@@ -77,14 +77,32 @@ def rogan_gladen(p_obs, tpr, tnr):
     return min(1.0, max(0.0, (p_obs + tnr - 1) / denom))
 
 
-def bootstrap_ci(pairs, p_obs, n_boot=2000, seed=1):
+def bootstrap_ci(pairs, prod_verdicts, n_boot=2000, seed=1):
+    """95% interval for the corrected rate.
+
+    Two independent things are estimated, and both must be resampled:
+
+      1. TPR and TNR, from the finite labeled calibration set (`pairs`)
+      2. The observed pass rate, from the finite production sample
+         (`prod_verdicts`, a list of "Pass"/"Fail")
+
+    Holding the observed rate fixed and resampling only the calibration set
+    produces an interval that is roughly a third too narrow. Measured by
+    simulation, that version covered the true value 77% of the time while
+    claiming 95%. Resampling both sources brings coverage to about 94%.
+    """
     rng = random.Random(seed)
-    n = len(pairs)
+    n_cal = len(pairs)
+    n_prod = len(prod_verdicts)
     estimates = []
     for _ in range(n_boot):
-        sample = [pairs[rng.randrange(n)] for _ in range(n)]
+        sample = [pairs[rng.randrange(n_cal)] for _ in range(n_cal)]
         tpr, tnr, _ = rates(sample)
-        theta = rogan_gladen(p_obs, tpr, tnr)
+        passes = sum(
+            1 for _ in range(n_prod)
+            if prod_verdicts[rng.randrange(n_prod)] == "Pass"
+        )
+        theta = rogan_gladen(passes / n_prod, tpr, tnr)
         if theta is not None:
             estimates.append(theta)
     if not estimates:
@@ -241,9 +259,10 @@ def main():
             main_verdicts[rec["trace_id"]] = rec["result"]
     main_key = {json.loads(l)["trace_id"]: json.loads(l) for l in main_key_path.read_text().splitlines()}
 
-    p_obs = sum(1 for r in main_verdicts.values() if r == "Pass") / len(main_verdicts)
+    prod_verdicts = list(main_verdicts.values())
+    p_obs = sum(1 for r in prod_verdicts if r == "Pass") / len(prod_verdicts)
     theta = rogan_gladen(p_obs, tpr_t, tnr_t)
-    lo, hi = bootstrap_ci(test_pairs, p_obs)
+    lo, hi = bootstrap_ci(test_pairs, prod_verdicts)
 
     # Only knowable because this is a simulator. In production you would never
     # have this number, which is the entire reason the correction exists.

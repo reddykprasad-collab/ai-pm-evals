@@ -13,6 +13,7 @@ The first two test classes cover bugs that shipped and were found by audit.
 """
 
 import json
+import random
 import subprocess
 import sys
 import tempfile
@@ -24,6 +25,7 @@ sys.path.insert(0, str(REPO / "tools"))
 
 import generate_dataset as gen  # noqa: E402
 import reference_judge as refj  # noqa: E402
+import score_taxonomy as score  # noqa: E402
 import validate_judge as vj  # noqa: E402
 
 
@@ -88,6 +90,58 @@ class TestStaleVerdictDetection(unittest.TestCase):
             self.assertIn("STALE", result.stdout)
         finally:
             verdicts.write_text(original)
+
+
+class TestBootstrapCoverage(unittest.TestCase):
+    """An interval labelled 95% must contain the truth about 95% of the time.
+
+    The first version resampled only the calibration set and held the observed
+    production rate fixed, which dropped real coverage to 77%. A repo whose
+    central lesson is 'report the interval' cannot ship an overconfident one.
+    """
+
+    @staticmethod
+    def _simulate(theta: float, tpr: float, tnr: float,
+                  n_cal: int, n_prod: int, rng: random.Random):
+        pairs = []
+        for i in range(n_cal):
+            human = "Pass" if i < n_cal // 2 else "Fail"
+            if human == "Pass":
+                judge = "Pass" if rng.random() < tpr else "Fail"
+            else:
+                judge = "Fail" if rng.random() < tnr else "Pass"
+            pairs.append((human, judge))
+        prod = []
+        for _ in range(n_prod):
+            if rng.random() < theta:
+                prod.append("Pass" if rng.random() < tpr else "Fail")
+            else:
+                prod.append("Fail" if rng.random() < tnr else "Pass")
+        return pairs, prod
+
+    def test_interval_covers_truth_near_nominal_rate(self) -> None:
+        theta = 0.865
+        rng = random.Random(3)
+        hits = valid = 0
+        for _ in range(120):
+            pairs, prod = self._simulate(theta, 0.947, 0.966, 96, 200, rng)
+            lo, hi = vj.bootstrap_ci(pairs, prod, n_boot=250,
+                                     seed=rng.randrange(10 ** 6))
+            if lo is None:
+                continue
+            valid += 1
+            hits += lo <= theta <= hi
+        coverage = hits / valid
+        self.assertGreater(coverage, 0.88,
+                           f"coverage {coverage:.1%} is far below the claimed 95%")
+
+    def test_interval_widens_when_production_sample_shrinks(self) -> None:
+        """Production-sample size must affect the interval. It did not before."""
+        rng = random.Random(9)
+        pairs, prod = self._simulate(0.865, 0.947, 0.966, 96, 2000, rng)
+        lo_big, hi_big = vj.bootstrap_ci(pairs, prod, n_boot=400, seed=1)
+        lo_small, hi_small = vj.bootstrap_ci(pairs, prod[:60], n_boot=400, seed=1)
+        self.assertGreater(hi_small - lo_small, hi_big - lo_big)
 
 
 class TestSplits(unittest.TestCase):
@@ -201,6 +255,43 @@ class TestGenerator(unittest.TestCase):
             src = json.loads(line)["source"]
             self.assertNotIn("contact_email", src)
             self.assertNotIn("contact_phone", src)
+
+
+class TestScorecard(unittest.TestCase):
+    """The scorecard is the first thing a learner sees and was untested."""
+
+    def test_perfect_ranking_has_zero_distance(self) -> None:
+        order = ["a", "b", "c"]
+        self.assertEqual(score.rank_distance(order, order), (0, 3))
+
+    def test_swapped_neighbours_cost_two(self) -> None:
+        dist, shared = score.rank_distance(["b", "a", "c"], ["a", "b", "c"])
+        self.assertEqual((dist, shared), (2, 3))
+
+    def test_reversed_order_costs_more_than_swapped(self) -> None:
+        truth = ["a", "b", "c", "d"]
+        swapped, _ = score.rank_distance(["b", "a", "c", "d"], truth)
+        reversed_, _ = score.rank_distance(list(reversed(truth)), truth)
+        self.assertGreater(reversed_, swapped)
+
+    def test_unknown_categories_are_ignored_not_counted(self) -> None:
+        dist, shared = score.rank_distance(["a", "zzz"], ["a", "b"])
+        self.assertEqual(shared, 1)
+        self.assertEqual(dist, 0)
+
+    def test_empty_ranking_does_not_crash(self) -> None:
+        self.assertEqual(score.rank_distance([], ["a", "b"]), (0, 0))
+
+    def test_bar_length_is_constant(self) -> None:
+        for fraction in (0.0, 0.135, 0.5, 1.0):
+            self.assertEqual(len(score.bar(fraction, width=28)), 28)
+
+    def test_scorecard_modes_match_the_generator(self) -> None:
+        """A mode added to the generator but not the scorecard is invisible."""
+        self.assertEqual(set(score.MODES), set(gen.FAILURE_MODES))
+
+    def test_severe_mode_is_a_real_mode(self) -> None:
+        self.assertIn(score.SEVERE, gen.FAILURE_MODES)
 
 
 class TestReferenceJudge(unittest.TestCase):

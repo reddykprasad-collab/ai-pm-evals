@@ -34,7 +34,7 @@ Roughly two hours. Four labs.
 ## Quickstart
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/ai-pm-evals
+git clone https://github.com/reddykprasad-collab/ai-pm-evals
 cd ai-pm-evals
 python3 tools/review.py
 ```
@@ -171,9 +171,14 @@ able to run all of this.
 python3 -m unittest discover -s tests
 ```
 
-29 tests, no dependencies. The suite exists because two silent-failure bugs
-shipped in the first version, and both would have been caught by three lines of
-assertion. A repo about verification with no tests of its own was not defensible.
+39 tests, no dependencies. The suite exists because three silent-failure bugs
+shipped in the first version: verdict files scored against the wrong dataset, a
+bias correction that returned confident numbers from an information-free judge,
+and a "95%" confidence interval that actually covered the truth 77% of the time.
+
+That last one was in the repo's own headline lesson. A page telling you not to
+overstate precision was overstating its own. Simulation caught it, and the
+coverage test now guards it.
 
 ## Claude Code skills
 

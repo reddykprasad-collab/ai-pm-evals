@@ -155,14 +155,37 @@ The honest takeaway is uncomfortable and worth sitting with: you could not have
 known the raw number was close. Without the interval you had no way to tell the
 difference between a lucky estimate and a good one.
 
+There is a sharper version of this, measured by simulation over 4,000 runs at
+this dataset's operating point. The raw estimator sits about 4 points low every
+single time. The corrected estimator averages to within 0.1 points of the truth
+but scatters more widely around it. On total error the corrected one wins here,
+and with a weaker judge or a smaller calibration set the raw one can win.
+
+So why prefer correction. Because the raw estimator's error is directional: it
+is low this quarter, low next quarter, low every time you report it, and no
+amount of repeating the measurement reveals that. The corrected estimator's
+error is noise, and noise is visible in the interval. You can shrink noise with
+more labeled data. You cannot shrink a bias you cannot see.
+
 ## The confidence interval matters more
 
-The tool bootstraps a 95% interval by resampling the test set 2,000 times.
+The tool bootstraps a 95% interval by resampling 2,000 times.
 
-You will see something like: corrected rate 89%, interval 84% to 98%.
+You will see something like: corrected rate 89%, interval 81% to 99%.
 
-Fourteen points wide. That is not a flaw in the method, it is the honest width
-of what you know from a test set that size.
+Eighteen points wide. That is not a flaw in the method, it is the honest width
+of what you know from samples this size.
+
+Two separate things are being estimated, and both feed that width:
+
+- **TPR and TNR**, from 96 labeled calibration examples
+- **The observed pass rate**, from 200 production traces
+
+An earlier version of this tool resampled only the first and treated the
+observed rate as fixed. The interval came out 14 points wide instead of 18, and
+simulation showed it contained the true value 77% of the time while claiming
+95%. Narrower, and wrong. If you build your own version of this, resample every
+quantity you estimated, not just the one you were thinking about.
 
 The consequence is concrete. If your launch bar is 90%, that bar sits inside
 your interval. You do not know whether you clear it. The answer is not to pick
