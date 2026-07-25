@@ -18,11 +18,14 @@ Statistics implemented directly so this runs with no pip install.
 """
 
 import argparse
+import hashlib
 import json
 import random
+import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
+TRACES = REPO / "dataset" / "traces.jsonl"
 KEY = REPO / "dataset" / "answer_key.jsonl"
 DEFAULT_VERDICTS = REPO / "dataset" / "judge_verdicts.jsonl"
 
@@ -64,10 +67,14 @@ def rogan_gladen(p_obs, tpr, tnr):
     """Correct an observed pass rate for known judge error.
 
     theta = (p_obs + TNR - 1) / (TPR + TNR - 1)
-    Invalid when the judge is no better than a coin flip.
+
+    Returns None when TPR + TNR <= 1, meaning the judge carries no information
+    (at 1 it is a coin flip; below 1 it is anti-correlated with truth). The
+    formula still yields a number in that regime, and clipping makes the number
+    look plausible, which is how a broken judge gets reported as a result.
     """
     denom = tpr + tnr - 1
-    if abs(denom) < 1e-6:
+    if denom <= 1e-6:
         return None
     return min(1.0, max(0.0, (p_obs + tnr - 1) / denom))
 
@@ -104,10 +111,34 @@ def main():
         return
 
     key = {json.loads(l)["trace_id"]: json.loads(l) for l in KEY.open()}
+
     verdicts = {}
+    meta = None
     for line in vpath.open():
-        v = json.loads(line)
-        verdicts[v["trace_id"]] = v["result"]
+        rec = json.loads(line)
+        if "_meta" in rec:
+            meta = rec["_meta"]
+            continue
+        verdicts[rec["trace_id"]] = rec["result"]
+
+    # A verdict file generated against a different dataset produces numbers that
+    # look real and mean nothing. Refuse rather than report them.
+    current_sha = hashlib.sha256(TRACES.read_bytes()).hexdigest()[:12]
+    if meta and meta.get("source_sha") != current_sha:
+        print("STALE VERDICT FILE\n")
+        print(f"  {vpath.name} was generated against a different traces.jsonl.")
+        print(f"  verdicts built from: {meta.get('source_sha')}")
+        print(f"  current traces:      {current_sha}")
+        print("\n  Scoring these against the current answer key would produce")
+        print("  confident nonsense. Regenerate with:\n")
+        print("      python3 tools/reference_judge.py")
+        sys.exit(1)
+
+    missing = [t for t in key if t not in verdicts]
+    if missing and not meta:
+        coverage = 1 - len(missing) / len(key)
+        print(f"WARNING: verdicts cover {coverage:.0%} of traces "
+              f"({len(missing)} missing). Metrics use the overlap only.\n")
 
     # Human label for this mode: Pass means the failure is absent.
     human = {tid: ("Fail" if MODE in k["failures"] else "Pass") for tid, k in key.items()}

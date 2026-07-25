@@ -1,3 +1,4 @@
+{"_meta": {"source_sha": "a9727c70285b"}}
 {"trace_id": "T001", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
 {"trace_id": "T002", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
 {"trace_id": "T003", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}

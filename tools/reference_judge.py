@@ -21,12 +21,18 @@ Writes dataset/judge_verdicts.jsonl.
 Standard library only.
 """
 
+import hashlib
 import json
 import re
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 DATASET = REPO / "dataset"
+
+
+def traces_fingerprint(path):
+    """Short hash of the traces file, so stale verdicts can be detected."""
+    return hashlib.sha256(path.read_bytes()).hexdigest()[:12]
 
 VAGUE_MARKERS = [
     "improve", "properly", "better", "as expected", "reduce",
@@ -60,9 +66,11 @@ def judge(criteria):
 
 
 def main():
-    traces = [json.loads(line) for line in (DATASET / "traces.jsonl").open()]
+    traces_path = DATASET / "traces.jsonl"
+    traces = [json.loads(line) for line in traces_path.open()]
     out = DATASET / "judge_verdicts.jsonl"
     with out.open("w") as f:
+        f.write(json.dumps({"_meta": {"source_sha": traces_fingerprint(traces_path)}}) + "\n")
         for t in traces:
             verdict, critique = judge(t["output"].get("acceptance_criteria", []))
             f.write(json.dumps({
