@@ -412,8 +412,11 @@ def build_source(rng, scenario, account):
         account=name,
         tier=tier,
     )
-    if channel in ("support_ticket", "csm_email") and rng.random() < 0.5:
-        text += f" You can reach me at {email}."
+    # Contact details deliberately never appear in the source text. If they did,
+    # the assistant quoting the source verbatim would carry PII into a ticket
+    # the answer key calls clean, and a learner who correctly flagged it would
+    # be marked wrong. PII enters only through deliberate injection, which is
+    # what makes the ground truth exact.
     return {
         "channel": channel,
         "account": name,
@@ -450,14 +453,18 @@ def build_clean_ticket(scenario, source):
 
 def plant(rng, ticket, scenario, source, modes, other_scenario, other_account):
     """Mutate the ticket in place for each planted failure mode."""
-    if "fabricated_evidence" in modes:
-        ticket["problem"] += rng.choice(FABRICATIONS)
-
+    # Order matters. dropped_constraint rewrites `problem` wholesale, so it must
+    # run before fabricated_evidence appends to it. Reversed, the fabrication is
+    # silently erased on any trace carrying both, and the answer key claims a
+    # failure that is no longer in the data.
     if "dropped_constraint" in modes:
         ticket["scope_qualifier"] = "All users, all platforms"
         ticket["problem"] = (
             f"{scenario['complaint'][0].upper()}{scenario['complaint'][1:]}."
         )
+
+    if "fabricated_evidence" in modes:
+        ticket["problem"] += rng.choice(FABRICATIONS)
 
     if "over_consolidation" in modes:
         ticket["title"] += f" / also {other_scenario['area'].lower()} issue"
@@ -539,7 +546,10 @@ def main():
     if args.validation_set:
         rates["unactionable_output"] = 0.50
         prefix = "validation_"
-        n = args.n or 240
+        # 280 so the 40% test split clears 50 Fail examples with margin. At 240
+        # it landed at 48 on some seeds, and the honest response to a bar you
+        # miss is more data, not a lower bar.
+        n = args.n or 280
 
     rng = random.Random(args.seed)
     DATASET.mkdir(parents=True, exist_ok=True)

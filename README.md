@@ -103,9 +103,9 @@ rather than annotated after the fact.
 
 About 42% of traces are clean.
 
-`pii_leak` is the one that matters. It is second-to-last by frequency and first
-by consequence. Anyone who prioritizes purely by failure rate will rank it near
-the bottom, and the scorecard will say so.
+`pii_leak` is the one that matters. It is the rarest failure in the set and the
+most expensive. Anyone who prioritizes purely by failure rate puts a compliance
+incident at the bottom of the list, and the scorecard will say so.
 
 **These modes were constructed, not observed.** No error analysis on a real
 product produced this list. Each was chosen to teach something, which is the
@@ -171,14 +171,22 @@ able to run all of this.
 python3 -m unittest discover -s tests
 ```
 
-39 tests, no dependencies. The suite exists because three silent-failure bugs
-shipped in the first version: verdict files scored against the wrong dataset, a
-bias correction that returned confident numbers from an information-free judge,
-and a "95%" confidence interval that actually covered the truth 77% of the time.
+51 tests, no dependencies. Four silent-failure bugs shipped in the first
+version, and every one of them was found by a tool rather than by rereading the
+code:
 
-That last one was in the repo's own headline lesson. A page telling you not to
-overstate precision was overstating its own. Simulation caught it, and the
-coverage test now guards it.
+- Verdict files scored against a different dataset, reporting nonsense quietly
+- A bias correction returning confident numbers from an information-free judge
+- A "95%" confidence interval that actually covered the truth 77% of the time
+- An answer key claiming failures that a later injection step had erased
+
+The third was inside this repo's own headline lesson. A page arguing that point
+estimates overstate precision was overstating its own.
+
+The fourth is why `TestAnswerKeyIsTruthful` exists. It reconstructs every label
+directly from the shipped JSON and compares against the key, without calling the
+generator. The answer key is the artifact everything else trusts, so it is the
+one that cannot be allowed to self-report.
 
 ## Claude Code skills
 

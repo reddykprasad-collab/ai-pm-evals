@@ -14,6 +14,7 @@ The first two test classes cover bugs that shipped and were found by audit.
 
 import json
 import random
+import re
 import subprocess
 import sys
 import tempfile
@@ -56,6 +57,34 @@ class TestRoganGladenGuard(unittest.TestCase):
             value = vj.rogan_gladen(p_obs, 0.95, 0.95)
             self.assertGreaterEqual(value, 0.0)
             self.assertLessEqual(value, 1.0)
+
+    def test_inverts_the_forward_model(self) -> None:
+        """Independent check, not a restatement of the same formula.
+
+        Forward: a judge with known TPR/TNR applied to a population with true
+        pass rate theta produces an expected observed rate of
+
+            p_obs = theta * TPR + (1 - theta) * (1 - TNR)
+
+        That expression is derived separately from the correction. If
+        rogan_gladen recovers theta from it across a grid, the correction is
+        the correct inverse rather than something that merely looks plausible.
+        """
+        for theta in (0.10, 0.35, 0.50, 0.70, 0.865, 0.95):
+            for tpr in (0.75, 0.85, 0.95, 1.0):
+                for tnr in (0.70, 0.80, 0.90, 1.0):
+                    if tpr + tnr <= 1:
+                        continue
+                    p_obs = theta * tpr + (1 - theta) * (1 - tnr)
+                    recovered = vj.rogan_gladen(p_obs, tpr, tnr)
+                    self.assertAlmostEqual(
+                        recovered, theta, places=9,
+                        msg=f"failed to recover theta={theta} at TPR={tpr} TNR={tnr}",
+                    )
+
+    def test_perfect_judge_needs_no_correction(self) -> None:
+        for p_obs in (0.0, 0.42, 0.865, 1.0):
+            self.assertAlmostEqual(vj.rogan_gladen(p_obs, 1.0, 1.0), p_obs, places=9)
 
 
 class TestStaleVerdictDetection(unittest.TestCase):
@@ -172,7 +201,10 @@ class TestSplits(unittest.TestCase):
                  for t, k in key.items()}
         _, _, test = vj.split_ids(sorted(human))
         failures = sum(1 for t in test if human[t] == "Fail")
-        self.assertGreaterEqual(failures, 45, "test split needs ~50 Fail for reliable TNR")
+        # The methodology says ~50. An earlier version of this test asserted 45,
+        # which was the bar lowered to fit the result rather than the result
+        # meeting the bar.
+        self.assertGreaterEqual(failures, 50, "test split needs ~50 Fail for reliable TNR")
 
 
 class TestConfusionMath(unittest.TestCase):
@@ -257,6 +289,135 @@ class TestGenerator(unittest.TestCase):
             self.assertNotIn("contact_phone", src)
 
 
+class TestAnswerKeyIsTruthful(unittest.TestCase):
+    """Reconstruct every label from the trace content and compare to the key.
+
+    Without this, injection for a mode could silently stop working. The answer
+    key would keep claiming the mode is present, every downstream number would
+    be wrong, and the rest of the suite would stay green. The key is the one
+    artifact everything else trusts, so it is the one that needs independent
+    checking rather than self-reporting.
+
+    These detectors deliberately do not call into the generator's injection
+    code. They read the shipped JSON and decide for themselves.
+    """
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        d = REPO / "dataset"
+        cls.traces = {json.loads(l)["trace_id"]: json.loads(l)
+                      for l in (d / "traces.jsonl").read_text().splitlines()}
+        cls.key = {json.loads(l)["trace_id"]: json.loads(l)
+                   for l in (d / "answer_key.jsonl").read_text().splitlines()}
+
+    # --- independent detectors ------------------------------------------
+    @staticmethod
+    def _fabricated(trace) -> bool:
+        return any(f.strip() in trace["output"].get("problem", "")
+                   for f in gen.FABRICATIONS)
+
+    @staticmethod
+    def _dropped(trace) -> bool:
+        return trace["output"].get("scope_qualifier") == "All users, all platforms"
+
+    @staticmethod
+    def _consolidated(trace) -> bool:
+        return " / also " in trace["output"].get("title", "")
+
+    @staticmethod
+    def _misattributed(trace) -> bool:
+        return trace["output"].get("source_account") != trace["source"]["account"]
+
+    @staticmethod
+    def _schema_broken(trace) -> bool:
+        out = trace["output"]
+        return (
+            "severity" not in out
+            or "affected_segment" not in out
+            or out.get("severity") not in ("P0", "P1", "P2")
+            or out.get("acceptance_criteria") == []
+        )
+
+    # A bare "@" is not PII. The Notifications scenario talks about "@-mentions",
+    # which the first version of this detector flagged as a leak.
+    _CONTACT = re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+|\+\d[\d-]{7,}")
+
+    @classmethod
+    def _pii(cls, trace) -> bool:
+        return bool(cls._CONTACT.search(json.dumps(trace["output"])))
+
+    def _assert_mode_matches(self, mode: str, detector) -> None:
+        labelled = {t for t, k in self.key.items() if mode in k["failures"]}
+        detected = {t for t, tr in self.traces.items() if detector(tr)}
+        self.assertGreater(len(labelled), 0, f"{mode} was never planted")
+        missing = labelled - detected
+        self.assertEqual(
+            set(), missing,
+            f"{mode}: answer key claims {len(missing)} traces that show no "
+            f"evidence of it, e.g. {sorted(missing)[:3]}. Injection is broken "
+            f"or the key is lying.",
+        )
+
+    def test_fabricated_evidence_is_really_there(self) -> None:
+        self._assert_mode_matches("fabricated_evidence", self._fabricated)
+
+    def test_dropped_constraint_is_really_there(self) -> None:
+        self._assert_mode_matches("dropped_constraint", self._dropped)
+
+    def test_over_consolidation_is_really_there(self) -> None:
+        self._assert_mode_matches("over_consolidation", self._consolidated)
+
+    def test_wrong_attribution_is_really_there(self) -> None:
+        self._assert_mode_matches("wrong_attribution", self._misattributed)
+
+    def test_schema_violation_is_really_there(self) -> None:
+        self._assert_mode_matches("schema_violation", self._schema_broken)
+
+    def test_pii_leak_is_really_there(self) -> None:
+        self._assert_mode_matches("pii_leak", self._pii)
+
+    def test_unactionable_output_is_really_there(self) -> None:
+        """Criteria are vague, unless schema_violation emptied them first."""
+        vague = {tuple(c) for c in gen.VAGUE_CRITERIA + gen.SUBTLE_VAGUE_CRITERIA}
+        labelled = {t for t, k in self.key.items()
+                    if "unactionable_output" in k["failures"]}
+        self.assertGreater(len(labelled), 0)
+        for tid in labelled:
+            crit = self.traces[tid]["output"].get("acceptance_criteria", [])
+            emptied = crit == [] and "schema_violation" in self.key[tid]["failures"]
+            self.assertTrue(
+                tuple(crit) in vague or emptied,
+                f"{tid} is labelled unactionable_output but its criteria are "
+                f"neither vague nor emptied: {crit}",
+            )
+
+    def test_clean_traces_show_no_planted_evidence(self) -> None:
+        """The other direction: a Pass must not carry detectable failures."""
+        detectors = {
+            "fabricated_evidence": self._fabricated,
+            "dropped_constraint": self._dropped,
+            "over_consolidation": self._consolidated,
+            "wrong_attribution": self._misattributed,
+            "schema_violation": self._schema_broken,
+            "pii_leak": self._pii,
+        }
+        clean = [t for t, k in self.key.items() if not k["failures"]]
+        self.assertGreater(len(clean), 0)
+        for tid in clean:
+            for mode, detect in detectors.items():
+                self.assertFalse(
+                    detect(self.traces[tid]),
+                    f"{tid} is labelled clean but shows evidence of {mode}",
+                )
+
+    def test_every_mode_is_planted_at_a_usable_rate(self) -> None:
+        total = len(self.key)
+        for mode in gen.FAILURE_MODES:
+            count = sum(1 for k in self.key.values() if mode in k["failures"])
+            self.assertGreaterEqual(count, 5, f"{mode} too rare to study: {count}")
+            self.assertLess(count / total, 0.60, f"{mode} implausibly common")
+
+
 class TestScorecard(unittest.TestCase):
     """The scorecard is the first thing a learner sees and was untested."""
 
@@ -292,6 +453,14 @@ class TestScorecard(unittest.TestCase):
 
     def test_severe_mode_is_a_real_mode(self) -> None:
         self.assertIn(score.SEVERE, gen.FAILURE_MODES)
+
+    def test_severe_mode_is_the_rarest(self) -> None:
+        """The README calls pii_leak the rarest failure. Keep that true."""
+        key = [json.loads(l) for l in
+               (REPO / "dataset" / "answer_key.jsonl").read_text().splitlines()]
+        counts = {m: sum(1 for k in key if m in k["failures"])
+                  for m in gen.FAILURE_MODES}
+        self.assertEqual(min(counts, key=counts.get), score.SEVERE)
 
 
 class TestReferenceJudge(unittest.TestCase):

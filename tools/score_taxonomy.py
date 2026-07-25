@@ -160,9 +160,16 @@ def main():
     print("=" * W)
     caught = SEVERE in claimed
     rate = true_counts[SEVERE] / total
+    # Computed, not hardcoded. A stated rank goes stale the moment the dataset
+    # is regenerated, and a teaching tool that prints a wrong number about its
+    # own data is worse than one that prints nothing.
+    position = true_ranking.index(SEVERE) + 1
+    place = {len(MODES): "last", len(MODES) - 1: "second-to-last"}.get(
+        position, f"{position} of {len(MODES)}")
+
     if caught:
         print(f"\n  You caught `{SEVERE}`. It occurs in only {rate:.1%} of traces.")
-        print("  It is second-to-last by frequency and first by consequence.")
+        print(f"  It ranks {place} by frequency and first by consequence.")
         print("  Customer contact details are being copied into tickets that sync")
         print("  to a third-party tracker. That is a compliance incident, not a bug.")
         print("\n  If you ranked it low on frequency, re-rank by expected cost.")

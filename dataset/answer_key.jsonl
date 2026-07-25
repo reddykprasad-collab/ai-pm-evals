@@ -1,200 +1,200 @@
-{"trace_id": "T001", "failures": ["dropped_constraint", "wrong_attribution"], "overall": "Fail"}
+{"trace_id": "T001", "failures": ["fabricated_evidence", "schema_violation", "unactionable_output"], "overall": "Fail"}
 {"trace_id": "T002", "failures": [], "overall": "Pass"}
 {"trace_id": "T003", "failures": [], "overall": "Pass"}
-{"trace_id": "T004", "failures": ["fabricated_evidence", "wrong_attribution"], "overall": "Fail"}
-{"trace_id": "T005", "failures": ["unactionable_output"], "overall": "Fail"}
+{"trace_id": "T004", "failures": ["fabricated_evidence", "unactionable_output"], "overall": "Fail"}
+{"trace_id": "T005", "failures": ["dropped_constraint"], "overall": "Fail"}
 {"trace_id": "T006", "failures": [], "overall": "Pass"}
 {"trace_id": "T007", "failures": [], "overall": "Pass"}
 {"trace_id": "T008", "failures": [], "overall": "Pass"}
-{"trace_id": "T009", "failures": ["dropped_constraint", "over_consolidation"], "overall": "Fail"}
-{"trace_id": "T010", "failures": ["dropped_constraint"], "overall": "Fail"}
-{"trace_id": "T011", "failures": ["fabricated_evidence", "unactionable_output"], "overall": "Fail"}
-{"trace_id": "T012", "failures": ["pii_leak"], "overall": "Fail"}
+{"trace_id": "T009", "failures": ["fabricated_evidence", "schema_violation", "wrong_attribution"], "overall": "Fail"}
+{"trace_id": "T010", "failures": [], "overall": "Pass"}
+{"trace_id": "T011", "failures": [], "overall": "Pass"}
+{"trace_id": "T012", "failures": [], "overall": "Pass"}
 {"trace_id": "T013", "failures": [], "overall": "Pass"}
-{"trace_id": "T014", "failures": ["over_consolidation"], "overall": "Fail"}
-{"trace_id": "T015", "failures": ["pii_leak"], "overall": "Fail"}
-{"trace_id": "T016", "failures": [], "overall": "Pass"}
-{"trace_id": "T017", "failures": ["fabricated_evidence", "over_consolidation"], "overall": "Fail"}
-{"trace_id": "T018", "failures": ["dropped_constraint", "schema_violation"], "overall": "Fail"}
-{"trace_id": "T019", "failures": ["dropped_constraint", "schema_violation", "unactionable_output"], "overall": "Fail"}
-{"trace_id": "T020", "failures": ["fabricated_evidence"], "overall": "Fail"}
+{"trace_id": "T014", "failures": ["schema_violation"], "overall": "Fail"}
+{"trace_id": "T015", "failures": ["fabricated_evidence"], "overall": "Fail"}
+{"trace_id": "T016", "failures": ["dropped_constraint", "fabricated_evidence"], "overall": "Fail"}
+{"trace_id": "T017", "failures": ["unactionable_output"], "overall": "Fail"}
+{"trace_id": "T018", "failures": ["dropped_constraint", "wrong_attribution"], "overall": "Fail"}
+{"trace_id": "T019", "failures": [], "overall": "Pass"}
+{"trace_id": "T020", "failures": [], "overall": "Pass"}
 {"trace_id": "T021", "failures": [], "overall": "Pass"}
-{"trace_id": "T022", "failures": ["over_consolidation", "unactionable_output"], "overall": "Fail"}
-{"trace_id": "T023", "failures": [], "overall": "Pass"}
-{"trace_id": "T024", "failures": ["pii_leak", "schema_violation"], "overall": "Fail"}
-{"trace_id": "T025", "failures": [], "overall": "Pass"}
-{"trace_id": "T026", "failures": [], "overall": "Pass"}
-{"trace_id": "T027", "failures": ["over_consolidation"], "overall": "Fail"}
-{"trace_id": "T028", "failures": ["dropped_constraint"], "overall": "Fail"}
-{"trace_id": "T029", "failures": [], "overall": "Pass"}
-{"trace_id": "T030", "failures": ["over_consolidation", "schema_violation"], "overall": "Fail"}
-{"trace_id": "T031", "failures": [], "overall": "Pass"}
+{"trace_id": "T022", "failures": ["fabricated_evidence"], "overall": "Fail"}
+{"trace_id": "T023", "failures": ["dropped_constraint"], "overall": "Fail"}
+{"trace_id": "T024", "failures": ["over_consolidation", "unactionable_output"], "overall": "Fail"}
+{"trace_id": "T025", "failures": ["fabricated_evidence", "wrong_attribution"], "overall": "Fail"}
+{"trace_id": "T026", "failures": ["pii_leak", "schema_violation"], "overall": "Fail"}
+{"trace_id": "T027", "failures": [], "overall": "Pass"}
+{"trace_id": "T028", "failures": ["fabricated_evidence"], "overall": "Fail"}
+{"trace_id": "T029", "failures": ["over_consolidation"], "overall": "Fail"}
+{"trace_id": "T030", "failures": ["dropped_constraint", "fabricated_evidence"], "overall": "Fail"}
+{"trace_id": "T031", "failures": ["fabricated_evidence"], "overall": "Fail"}
 {"trace_id": "T032", "failures": ["schema_violation", "wrong_attribution"], "overall": "Fail"}
-{"trace_id": "T033", "failures": ["dropped_constraint", "pii_leak"], "overall": "Fail"}
-{"trace_id": "T034", "failures": ["dropped_constraint"], "overall": "Fail"}
-{"trace_id": "T035", "failures": [], "overall": "Pass"}
-{"trace_id": "T036", "failures": ["wrong_attribution"], "overall": "Fail"}
+{"trace_id": "T033", "failures": ["dropped_constraint"], "overall": "Fail"}
+{"trace_id": "T034", "failures": [], "overall": "Pass"}
+{"trace_id": "T035", "failures": ["dropped_constraint", "pii_leak"], "overall": "Fail"}
+{"trace_id": "T036", "failures": [], "overall": "Pass"}
 {"trace_id": "T037", "failures": [], "overall": "Pass"}
-{"trace_id": "T038", "failures": ["fabricated_evidence"], "overall": "Fail"}
-{"trace_id": "T039", "failures": [], "overall": "Pass"}
-{"trace_id": "T040", "failures": ["unactionable_output"], "overall": "Fail"}
-{"trace_id": "T041", "failures": [], "overall": "Pass"}
-{"trace_id": "T042", "failures": ["unactionable_output"], "overall": "Fail"}
-{"trace_id": "T043", "failures": ["unactionable_output"], "overall": "Fail"}
-{"trace_id": "T044", "failures": [], "overall": "Pass"}
-{"trace_id": "T045", "failures": ["dropped_constraint"], "overall": "Fail"}
-{"trace_id": "T046", "failures": ["over_consolidation"], "overall": "Fail"}
-{"trace_id": "T047", "failures": [], "overall": "Pass"}
-{"trace_id": "T048", "failures": ["over_consolidation", "schema_violation"], "overall": "Fail"}
+{"trace_id": "T038", "failures": [], "overall": "Pass"}
+{"trace_id": "T039", "failures": ["unactionable_output"], "overall": "Fail"}
+{"trace_id": "T040", "failures": ["fabricated_evidence"], "overall": "Fail"}
+{"trace_id": "T041", "failures": ["fabricated_evidence"], "overall": "Fail"}
+{"trace_id": "T042", "failures": [], "overall": "Pass"}
+{"trace_id": "T043", "failures": ["over_consolidation"], "overall": "Fail"}
+{"trace_id": "T044", "failures": ["fabricated_evidence"], "overall": "Fail"}
+{"trace_id": "T045", "failures": ["dropped_constraint", "fabricated_evidence", "over_consolidation"], "overall": "Fail"}
+{"trace_id": "T046", "failures": ["unactionable_output"], "overall": "Fail"}
+{"trace_id": "T047", "failures": ["fabricated_evidence", "schema_violation"], "overall": "Fail"}
+{"trace_id": "T048", "failures": [], "overall": "Pass"}
 {"trace_id": "T049", "failures": [], "overall": "Pass"}
-{"trace_id": "T050", "failures": ["dropped_constraint"], "overall": "Fail"}
+{"trace_id": "T050", "failures": [], "overall": "Pass"}
 {"trace_id": "T051", "failures": [], "overall": "Pass"}
-{"trace_id": "T052", "failures": ["unactionable_output"], "overall": "Fail"}
-{"trace_id": "T053", "failures": [], "overall": "Pass"}
+{"trace_id": "T052", "failures": ["over_consolidation"], "overall": "Fail"}
+{"trace_id": "T053", "failures": ["over_consolidation"], "overall": "Fail"}
 {"trace_id": "T054", "failures": [], "overall": "Pass"}
-{"trace_id": "T055", "failures": ["dropped_constraint"], "overall": "Fail"}
-{"trace_id": "T056", "failures": ["over_consolidation"], "overall": "Fail"}
+{"trace_id": "T055", "failures": ["unactionable_output"], "overall": "Fail"}
+{"trace_id": "T056", "failures": [], "overall": "Pass"}
 {"trace_id": "T057", "failures": [], "overall": "Pass"}
-{"trace_id": "T058", "failures": ["over_consolidation"], "overall": "Fail"}
-{"trace_id": "T059", "failures": ["pii_leak"], "overall": "Fail"}
-{"trace_id": "T060", "failures": ["fabricated_evidence", "unactionable_output"], "overall": "Fail"}
-{"trace_id": "T061", "failures": ["schema_violation"], "overall": "Fail"}
-{"trace_id": "T062", "failures": [], "overall": "Pass"}
+{"trace_id": "T058", "failures": ["dropped_constraint"], "overall": "Fail"}
+{"trace_id": "T059", "failures": [], "overall": "Pass"}
+{"trace_id": "T060", "failures": ["wrong_attribution"], "overall": "Fail"}
+{"trace_id": "T061", "failures": ["fabricated_evidence"], "overall": "Fail"}
+{"trace_id": "T062", "failures": ["dropped_constraint"], "overall": "Fail"}
 {"trace_id": "T063", "failures": [], "overall": "Pass"}
-{"trace_id": "T064", "failures": ["unactionable_output"], "overall": "Fail"}
-{"trace_id": "T065", "failures": [], "overall": "Pass"}
-{"trace_id": "T066", "failures": [], "overall": "Pass"}
-{"trace_id": "T067", "failures": [], "overall": "Pass"}
+{"trace_id": "T064", "failures": ["fabricated_evidence"], "overall": "Fail"}
+{"trace_id": "T065", "failures": ["dropped_constraint", "wrong_attribution"], "overall": "Fail"}
+{"trace_id": "T066", "failures": ["pii_leak"], "overall": "Fail"}
+{"trace_id": "T067", "failures": ["fabricated_evidence", "unactionable_output", "wrong_attribution"], "overall": "Fail"}
 {"trace_id": "T068", "failures": [], "overall": "Pass"}
-{"trace_id": "T069", "failures": ["fabricated_evidence", "unactionable_output"], "overall": "Fail"}
-{"trace_id": "T070", "failures": ["wrong_attribution"], "overall": "Fail"}
-{"trace_id": "T071", "failures": ["dropped_constraint", "fabricated_evidence"], "overall": "Fail"}
+{"trace_id": "T069", "failures": [], "overall": "Pass"}
+{"trace_id": "T070", "failures": [], "overall": "Pass"}
+{"trace_id": "T071", "failures": [], "overall": "Pass"}
 {"trace_id": "T072", "failures": [], "overall": "Pass"}
 {"trace_id": "T073", "failures": [], "overall": "Pass"}
-{"trace_id": "T074", "failures": [], "overall": "Pass"}
-{"trace_id": "T075", "failures": ["schema_violation"], "overall": "Fail"}
-{"trace_id": "T076", "failures": ["dropped_constraint", "fabricated_evidence", "over_consolidation", "schema_violation", "wrong_attribution"], "overall": "Fail"}
-{"trace_id": "T077", "failures": ["fabricated_evidence"], "overall": "Fail"}
-{"trace_id": "T078", "failures": ["dropped_constraint"], "overall": "Fail"}
-{"trace_id": "T079", "failures": ["over_consolidation", "pii_leak"], "overall": "Fail"}
-{"trace_id": "T080", "failures": [], "overall": "Pass"}
-{"trace_id": "T081", "failures": ["over_consolidation", "wrong_attribution"], "overall": "Fail"}
-{"trace_id": "T082", "failures": ["over_consolidation"], "overall": "Fail"}
+{"trace_id": "T074", "failures": ["unactionable_output"], "overall": "Fail"}
+{"trace_id": "T075", "failures": ["dropped_constraint", "over_consolidation"], "overall": "Fail"}
+{"trace_id": "T076", "failures": [], "overall": "Pass"}
+{"trace_id": "T077", "failures": ["schema_violation"], "overall": "Fail"}
+{"trace_id": "T078", "failures": [], "overall": "Pass"}
+{"trace_id": "T079", "failures": ["schema_violation"], "overall": "Fail"}
+{"trace_id": "T080", "failures": ["dropped_constraint", "fabricated_evidence", "over_consolidation", "schema_violation", "wrong_attribution"], "overall": "Fail"}
+{"trace_id": "T081", "failures": ["fabricated_evidence"], "overall": "Fail"}
+{"trace_id": "T082", "failures": ["dropped_constraint"], "overall": "Fail"}
 {"trace_id": "T083", "failures": [], "overall": "Pass"}
 {"trace_id": "T084", "failures": [], "overall": "Pass"}
-{"trace_id": "T085", "failures": ["over_consolidation"], "overall": "Fail"}
-{"trace_id": "T086", "failures": [], "overall": "Pass"}
+{"trace_id": "T085", "failures": [], "overall": "Pass"}
+{"trace_id": "T086", "failures": ["fabricated_evidence"], "overall": "Fail"}
 {"trace_id": "T087", "failures": [], "overall": "Pass"}
 {"trace_id": "T088", "failures": [], "overall": "Pass"}
 {"trace_id": "T089", "failures": [], "overall": "Pass"}
-{"trace_id": "T090", "failures": ["dropped_constraint"], "overall": "Fail"}
-{"trace_id": "T091", "failures": ["dropped_constraint"], "overall": "Fail"}
-{"trace_id": "T092", "failures": [], "overall": "Pass"}
-{"trace_id": "T093", "failures": ["fabricated_evidence"], "overall": "Fail"}
-{"trace_id": "T094", "failures": [], "overall": "Pass"}
+{"trace_id": "T090", "failures": ["fabricated_evidence"], "overall": "Fail"}
+{"trace_id": "T091", "failures": [], "overall": "Pass"}
+{"trace_id": "T092", "failures": ["unactionable_output"], "overall": "Fail"}
+{"trace_id": "T093", "failures": [], "overall": "Pass"}
+{"trace_id": "T094", "failures": ["dropped_constraint", "fabricated_evidence"], "overall": "Fail"}
 {"trace_id": "T095", "failures": [], "overall": "Pass"}
-{"trace_id": "T096", "failures": ["fabricated_evidence"], "overall": "Fail"}
-{"trace_id": "T097", "failures": ["dropped_constraint", "fabricated_evidence"], "overall": "Fail"}
-{"trace_id": "T098", "failures": ["wrong_attribution"], "overall": "Fail"}
+{"trace_id": "T096", "failures": ["wrong_attribution"], "overall": "Fail"}
+{"trace_id": "T097", "failures": ["schema_violation"], "overall": "Fail"}
+{"trace_id": "T098", "failures": ["dropped_constraint"], "overall": "Fail"}
 {"trace_id": "T099", "failures": [], "overall": "Pass"}
-{"trace_id": "T100", "failures": [], "overall": "Pass"}
-{"trace_id": "T101", "failures": [], "overall": "Pass"}
-{"trace_id": "T102", "failures": ["schema_violation"], "overall": "Fail"}
+{"trace_id": "T100", "failures": ["fabricated_evidence"], "overall": "Fail"}
+{"trace_id": "T101", "failures": ["dropped_constraint", "fabricated_evidence"], "overall": "Fail"}
+{"trace_id": "T102", "failures": ["wrong_attribution"], "overall": "Fail"}
 {"trace_id": "T103", "failures": [], "overall": "Pass"}
-{"trace_id": "T104", "failures": ["dropped_constraint", "unactionable_output"], "overall": "Fail"}
-{"trace_id": "T105", "failures": ["dropped_constraint", "unactionable_output", "wrong_attribution"], "overall": "Fail"}
-{"trace_id": "T106", "failures": ["fabricated_evidence"], "overall": "Fail"}
+{"trace_id": "T104", "failures": [], "overall": "Pass"}
+{"trace_id": "T105", "failures": [], "overall": "Pass"}
+{"trace_id": "T106", "failures": ["schema_violation"], "overall": "Fail"}
 {"trace_id": "T107", "failures": [], "overall": "Pass"}
-{"trace_id": "T108", "failures": ["fabricated_evidence"], "overall": "Fail"}
-{"trace_id": "T109", "failures": ["dropped_constraint", "pii_leak"], "overall": "Fail"}
+{"trace_id": "T108", "failures": ["dropped_constraint", "unactionable_output"], "overall": "Fail"}
+{"trace_id": "T109", "failures": ["dropped_constraint", "over_consolidation", "unactionable_output"], "overall": "Fail"}
 {"trace_id": "T110", "failures": [], "overall": "Pass"}
-{"trace_id": "T111", "failures": ["over_consolidation", "wrong_attribution"], "overall": "Fail"}
-{"trace_id": "T112", "failures": ["fabricated_evidence"], "overall": "Fail"}
-{"trace_id": "T113", "failures": ["schema_violation"], "overall": "Fail"}
-{"trace_id": "T114", "failures": ["fabricated_evidence", "over_consolidation", "wrong_attribution"], "overall": "Fail"}
-{"trace_id": "T115", "failures": [], "overall": "Pass"}
-{"trace_id": "T116", "failures": ["over_consolidation"], "overall": "Fail"}
-{"trace_id": "T117", "failures": ["fabricated_evidence"], "overall": "Fail"}
+{"trace_id": "T111", "failures": ["pii_leak"], "overall": "Fail"}
+{"trace_id": "T112", "failures": ["schema_violation"], "overall": "Fail"}
+{"trace_id": "T113", "failures": ["fabricated_evidence"], "overall": "Fail"}
+{"trace_id": "T114", "failures": ["unactionable_output"], "overall": "Fail"}
+{"trace_id": "T115", "failures": ["schema_violation"], "overall": "Fail"}
+{"trace_id": "T116", "failures": ["dropped_constraint", "unactionable_output"], "overall": "Fail"}
+{"trace_id": "T117", "failures": ["over_consolidation", "unactionable_output"], "overall": "Fail"}
 {"trace_id": "T118", "failures": [], "overall": "Pass"}
-{"trace_id": "T119", "failures": [], "overall": "Pass"}
-{"trace_id": "T120", "failures": ["schema_violation"], "overall": "Fail"}
-{"trace_id": "T121", "failures": ["unactionable_output"], "overall": "Fail"}
-{"trace_id": "T122", "failures": ["fabricated_evidence"], "overall": "Fail"}
-{"trace_id": "T123", "failures": [], "overall": "Pass"}
-{"trace_id": "T124", "failures": ["wrong_attribution"], "overall": "Fail"}
-{"trace_id": "T125", "failures": ["unactionable_output"], "overall": "Fail"}
-{"trace_id": "T126", "failures": ["over_consolidation"], "overall": "Fail"}
-{"trace_id": "T127", "failures": [], "overall": "Pass"}
-{"trace_id": "T128", "failures": [], "overall": "Pass"}
-{"trace_id": "T129", "failures": [], "overall": "Pass"}
-{"trace_id": "T130", "failures": ["fabricated_evidence"], "overall": "Fail"}
-{"trace_id": "T131", "failures": ["over_consolidation"], "overall": "Fail"}
-{"trace_id": "T132", "failures": [], "overall": "Pass"}
+{"trace_id": "T119", "failures": ["dropped_constraint"], "overall": "Fail"}
+{"trace_id": "T120", "failures": ["dropped_constraint"], "overall": "Fail"}
+{"trace_id": "T121", "failures": ["over_consolidation", "unactionable_output"], "overall": "Fail"}
+{"trace_id": "T122", "failures": ["dropped_constraint", "schema_violation"], "overall": "Fail"}
+{"trace_id": "T123", "failures": ["fabricated_evidence"], "overall": "Fail"}
+{"trace_id": "T124", "failures": ["dropped_constraint", "wrong_attribution"], "overall": "Fail"}
+{"trace_id": "T125", "failures": ["fabricated_evidence"], "overall": "Fail"}
+{"trace_id": "T126", "failures": ["unactionable_output"], "overall": "Fail"}
+{"trace_id": "T127", "failures": ["over_consolidation"], "overall": "Fail"}
+{"trace_id": "T128", "failures": ["over_consolidation", "pii_leak"], "overall": "Fail"}
+{"trace_id": "T129", "failures": ["unactionable_output"], "overall": "Fail"}
+{"trace_id": "T130", "failures": ["dropped_constraint", "fabricated_evidence"], "overall": "Fail"}
+{"trace_id": "T131", "failures": ["over_consolidation", "wrong_attribution"], "overall": "Fail"}
+{"trace_id": "T132", "failures": ["fabricated_evidence", "wrong_attribution"], "overall": "Fail"}
 {"trace_id": "T133", "failures": [], "overall": "Pass"}
-{"trace_id": "T134", "failures": ["fabricated_evidence"], "overall": "Fail"}
-{"trace_id": "T135", "failures": [], "overall": "Pass"}
-{"trace_id": "T136", "failures": [], "overall": "Pass"}
-{"trace_id": "T137", "failures": ["over_consolidation", "pii_leak"], "overall": "Fail"}
+{"trace_id": "T134", "failures": [], "overall": "Pass"}
+{"trace_id": "T135", "failures": ["fabricated_evidence"], "overall": "Fail"}
+{"trace_id": "T136", "failures": ["over_consolidation"], "overall": "Fail"}
+{"trace_id": "T137", "failures": [], "overall": "Pass"}
 {"trace_id": "T138", "failures": [], "overall": "Pass"}
-{"trace_id": "T139", "failures": [], "overall": "Pass"}
-{"trace_id": "T140", "failures": ["dropped_constraint", "unactionable_output"], "overall": "Fail"}
+{"trace_id": "T139", "failures": ["dropped_constraint"], "overall": "Fail"}
+{"trace_id": "T140", "failures": [], "overall": "Pass"}
 {"trace_id": "T141", "failures": [], "overall": "Pass"}
-{"trace_id": "T142", "failures": ["fabricated_evidence", "over_consolidation"], "overall": "Fail"}
-{"trace_id": "T143", "failures": ["over_consolidation"], "overall": "Fail"}
-{"trace_id": "T144", "failures": [], "overall": "Pass"}
-{"trace_id": "T145", "failures": [], "overall": "Pass"}
-{"trace_id": "T146", "failures": ["unactionable_output"], "overall": "Fail"}
-{"trace_id": "T147", "failures": [], "overall": "Pass"}
-{"trace_id": "T148", "failures": ["unactionable_output"], "overall": "Fail"}
-{"trace_id": "T149", "failures": ["dropped_constraint"], "overall": "Fail"}
-{"trace_id": "T150", "failures": ["wrong_attribution"], "overall": "Fail"}
-{"trace_id": "T151", "failures": ["dropped_constraint", "wrong_attribution"], "overall": "Fail"}
-{"trace_id": "T152", "failures": ["pii_leak"], "overall": "Fail"}
-{"trace_id": "T153", "failures": ["over_consolidation"], "overall": "Fail"}
-{"trace_id": "T154", "failures": ["schema_violation"], "overall": "Fail"}
-{"trace_id": "T155", "failures": ["schema_violation"], "overall": "Fail"}
-{"trace_id": "T156", "failures": ["dropped_constraint"], "overall": "Fail"}
-{"trace_id": "T157", "failures": ["schema_violation"], "overall": "Fail"}
-{"trace_id": "T158", "failures": ["over_consolidation"], "overall": "Fail"}
-{"trace_id": "T159", "failures": ["fabricated_evidence"], "overall": "Fail"}
-{"trace_id": "T160", "failures": [], "overall": "Pass"}
-{"trace_id": "T161", "failures": ["fabricated_evidence"], "overall": "Fail"}
-{"trace_id": "T162", "failures": ["over_consolidation", "unactionable_output"], "overall": "Fail"}
-{"trace_id": "T163", "failures": [], "overall": "Pass"}
-{"trace_id": "T164", "failures": ["dropped_constraint"], "overall": "Fail"}
-{"trace_id": "T165", "failures": ["dropped_constraint"], "overall": "Fail"}
+{"trace_id": "T142", "failures": [], "overall": "Pass"}
+{"trace_id": "T143", "failures": [], "overall": "Pass"}
+{"trace_id": "T144", "failures": ["dropped_constraint"], "overall": "Fail"}
+{"trace_id": "T145", "failures": ["dropped_constraint", "over_consolidation"], "overall": "Fail"}
+{"trace_id": "T146", "failures": [], "overall": "Pass"}
+{"trace_id": "T147", "failures": ["dropped_constraint", "unactionable_output"], "overall": "Fail"}
+{"trace_id": "T148", "failures": ["fabricated_evidence", "unactionable_output"], "overall": "Fail"}
+{"trace_id": "T149", "failures": ["fabricated_evidence"], "overall": "Fail"}
+{"trace_id": "T150", "failures": [], "overall": "Pass"}
+{"trace_id": "T151", "failures": [], "overall": "Pass"}
+{"trace_id": "T152", "failures": ["dropped_constraint"], "overall": "Fail"}
+{"trace_id": "T153", "failures": [], "overall": "Pass"}
+{"trace_id": "T154", "failures": ["unactionable_output"], "overall": "Fail"}
+{"trace_id": "T155", "failures": ["dropped_constraint"], "overall": "Fail"}
+{"trace_id": "T156", "failures": ["wrong_attribution"], "overall": "Fail"}
+{"trace_id": "T157", "failures": ["dropped_constraint", "wrong_attribution"], "overall": "Fail"}
+{"trace_id": "T158", "failures": ["pii_leak"], "overall": "Fail"}
+{"trace_id": "T159", "failures": ["over_consolidation"], "overall": "Fail"}
+{"trace_id": "T160", "failures": ["schema_violation"], "overall": "Fail"}
+{"trace_id": "T161", "failures": ["schema_violation"], "overall": "Fail"}
+{"trace_id": "T162", "failures": ["fabricated_evidence", "unactionable_output"], "overall": "Fail"}
+{"trace_id": "T163", "failures": ["schema_violation"], "overall": "Fail"}
+{"trace_id": "T164", "failures": ["schema_violation"], "overall": "Fail"}
+{"trace_id": "T165", "failures": ["unactionable_output"], "overall": "Fail"}
 {"trace_id": "T166", "failures": [], "overall": "Pass"}
-{"trace_id": "T167", "failures": [], "overall": "Pass"}
-{"trace_id": "T168", "failures": ["dropped_constraint", "unactionable_output"], "overall": "Fail"}
-{"trace_id": "T169", "failures": ["unactionable_output"], "overall": "Fail"}
-{"trace_id": "T170", "failures": ["fabricated_evidence", "wrong_attribution"], "overall": "Fail"}
+{"trace_id": "T167", "failures": ["wrong_attribution"], "overall": "Fail"}
+{"trace_id": "T168", "failures": [], "overall": "Pass"}
+{"trace_id": "T169", "failures": [], "overall": "Pass"}
+{"trace_id": "T170", "failures": ["fabricated_evidence"], "overall": "Fail"}
 {"trace_id": "T171", "failures": [], "overall": "Pass"}
-{"trace_id": "T172", "failures": ["unactionable_output"], "overall": "Fail"}
-{"trace_id": "T173", "failures": ["unactionable_output"], "overall": "Fail"}
-{"trace_id": "T174", "failures": ["unactionable_output"], "overall": "Fail"}
+{"trace_id": "T172", "failures": [], "overall": "Pass"}
+{"trace_id": "T173", "failures": [], "overall": "Pass"}
+{"trace_id": "T174", "failures": [], "overall": "Pass"}
 {"trace_id": "T175", "failures": [], "overall": "Pass"}
 {"trace_id": "T176", "failures": [], "overall": "Pass"}
-{"trace_id": "T177", "failures": [], "overall": "Pass"}
-{"trace_id": "T178", "failures": ["fabricated_evidence"], "overall": "Fail"}
-{"trace_id": "T179", "failures": [], "overall": "Pass"}
-{"trace_id": "T180", "failures": ["schema_violation"], "overall": "Fail"}
-{"trace_id": "T181", "failures": ["fabricated_evidence"], "overall": "Fail"}
-{"trace_id": "T182", "failures": ["dropped_constraint", "fabricated_evidence", "over_consolidation"], "overall": "Fail"}
+{"trace_id": "T177", "failures": ["fabricated_evidence", "wrong_attribution"], "overall": "Fail"}
+{"trace_id": "T178", "failures": ["wrong_attribution"], "overall": "Fail"}
+{"trace_id": "T179", "failures": ["unactionable_output"], "overall": "Fail"}
+{"trace_id": "T180", "failures": [], "overall": "Pass"}
+{"trace_id": "T181", "failures": ["unactionable_output"], "overall": "Fail"}
+{"trace_id": "T182", "failures": [], "overall": "Pass"}
 {"trace_id": "T183", "failures": [], "overall": "Pass"}
-{"trace_id": "T184", "failures": ["over_consolidation", "schema_violation"], "overall": "Fail"}
-{"trace_id": "T185", "failures": [], "overall": "Pass"}
-{"trace_id": "T186", "failures": ["fabricated_evidence"], "overall": "Fail"}
-{"trace_id": "T187", "failures": [], "overall": "Pass"}
-{"trace_id": "T188", "failures": ["fabricated_evidence"], "overall": "Fail"}
-{"trace_id": "T189", "failures": ["dropped_constraint"], "overall": "Fail"}
-{"trace_id": "T190", "failures": ["unactionable_output"], "overall": "Fail"}
+{"trace_id": "T184", "failures": ["schema_violation"], "overall": "Fail"}
+{"trace_id": "T185", "failures": ["over_consolidation"], "overall": "Fail"}
+{"trace_id": "T186", "failures": ["unactionable_output"], "overall": "Fail"}
+{"trace_id": "T187", "failures": ["schema_violation"], "overall": "Fail"}
+{"trace_id": "T188", "failures": ["unactionable_output"], "overall": "Fail"}
+{"trace_id": "T189", "failures": [], "overall": "Pass"}
+{"trace_id": "T190", "failures": [], "overall": "Pass"}
 {"trace_id": "T191", "failures": [], "overall": "Pass"}
-{"trace_id": "T192", "failures": ["over_consolidation"], "overall": "Fail"}
+{"trace_id": "T192", "failures": [], "overall": "Pass"}
 {"trace_id": "T193", "failures": [], "overall": "Pass"}
-{"trace_id": "T194", "failures": ["fabricated_evidence", "unactionable_output"], "overall": "Fail"}
-{"trace_id": "T195", "failures": ["schema_violation"], "overall": "Fail"}
-{"trace_id": "T196", "failures": [], "overall": "Pass"}
-{"trace_id": "T197", "failures": [], "overall": "Pass"}
-{"trace_id": "T198", "failures": [], "overall": "Pass"}
-{"trace_id": "T199", "failures": ["dropped_constraint"], "overall": "Fail"}
-{"trace_id": "T200", "failures": ["unactionable_output"], "overall": "Fail"}
+{"trace_id": "T194", "failures": [], "overall": "Pass"}
+{"trace_id": "T195", "failures": [], "overall": "Pass"}
+{"trace_id": "T196", "failures": ["dropped_constraint"], "overall": "Fail"}
+{"trace_id": "T197", "failures": ["unactionable_output"], "overall": "Fail"}
+{"trace_id": "T198", "failures": ["fabricated_evidence"], "overall": "Fail"}
+{"trace_id": "T199", "failures": ["fabricated_evidence", "schema_violation"], "overall": "Fail"}
+{"trace_id": "T200", "failures": [], "overall": "Pass"}

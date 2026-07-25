@@ -1,8 +1,8 @@
-{"_meta": {"source_sha": "eea880f8703b"}}
-{"trace_id": "T001", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
-{"trace_id": "T002", "failure_mode": "unactionable_output", "critique": "Vague language (acceptable, confirms) with no measurable anchor.", "result": "Fail"}
-{"trace_id": "T003", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
-{"trace_id": "T004", "failure_mode": "unactionable_output", "critique": "Vague language (acceptable, confirms) with no measurable anchor.", "result": "Fail"}
+{"_meta": {"source_sha": "1f0626ed1f28"}}
+{"trace_id": "T001", "failure_mode": "unactionable_output", "critique": "No acceptance criteria present.", "result": "Fail"}
+{"trace_id": "T002", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
+{"trace_id": "T003", "failure_mode": "unactionable_output", "critique": "Vague language (improve, address) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T004", "failure_mode": "unactionable_output", "critique": "Vague language (improve, address) with no measurable anchor.", "result": "Fail"}
 {"trace_id": "T005", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
 {"trace_id": "T006", "failure_mode": "unactionable_output", "critique": "Vague language (as expected, reduce, frustration) with no measurable anchor.", "result": "Fail"}
 {"trace_id": "T007", "failure_mode": "unactionable_output", "critique": "Vague language (improve, properly, make sure) with no measurable anchor.", "result": "Fail"}
@@ -12,230 +12,270 @@
 {"trace_id": "T011", "failure_mode": "unactionable_output", "critique": "Vague language (acceptable, confirms) with no measurable anchor.", "result": "Fail"}
 {"trace_id": "T012", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
 {"trace_id": "T013", "failure_mode": "unactionable_output", "critique": "Vague language (improve, address) with no measurable anchor.", "result": "Fail"}
-{"trace_id": "T014", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
+{"trace_id": "T014", "failure_mode": "unactionable_output", "critique": "Vague language (better, ensure a, underlying issue) with no measurable anchor.", "result": "Fail"}
 {"trace_id": "T015", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
 {"trace_id": "T016", "failure_mode": "unactionable_output", "critique": "No acceptance criteria present.", "result": "Fail"}
 {"trace_id": "T017", "failure_mode": "unactionable_output", "critique": "Vague language (as expected, reduce, frustration) with no measurable anchor.", "result": "Fail"}
 {"trace_id": "T018", "failure_mode": "unactionable_output", "critique": "Vague language (consistently) with no measurable anchor.", "result": "Fail"}
-{"trace_id": "T019", "failure_mode": "unactionable_output", "critique": "Vague language (better, ensure a, underlying issue) with no measurable anchor.", "result": "Fail"}
-{"trace_id": "T020", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
-{"trace_id": "T021", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
-{"trace_id": "T022", "failure_mode": "unactionable_output", "critique": "Vague language (consistently, edge cases) with no measurable anchor.", "result": "Fail"}
-{"trace_id": "T023", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
-{"trace_id": "T024", "failure_mode": "unactionable_output", "critique": "Vague language (as expected, reduce, frustration) with no measurable anchor.", "result": "Fail"}
-{"trace_id": "T025", "failure_mode": "unactionable_output", "critique": "Vague language (as expected, reduce, frustration) with no measurable anchor.", "result": "Fail"}
-{"trace_id": "T026", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
-{"trace_id": "T027", "failure_mode": "unactionable_output", "critique": "Vague language (improve, address) with no measurable anchor.", "result": "Fail"}
-{"trace_id": "T028", "failure_mode": "unactionable_output", "critique": "Vague language (consistently, edge cases) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T019", "failure_mode": "unactionable_output", "critique": "Vague language (as expected, reduce, frustration) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T020", "failure_mode": "unactionable_output", "critique": "Vague language (signs off) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T021", "failure_mode": "unactionable_output", "critique": "Vague language (improve, properly, make sure) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T022", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
+{"trace_id": "T023", "failure_mode": "unactionable_output", "critique": "Vague language (signs off) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T024", "failure_mode": "unactionable_output", "critique": "Vague language (better, ensure a, underlying issue) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T025", "failure_mode": "unactionable_output", "critique": "No acceptance criteria present.", "result": "Fail"}
+{"trace_id": "T026", "failure_mode": "unactionable_output", "critique": "Vague language (improve, properly, make sure) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T027", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
+{"trace_id": "T028", "failure_mode": "unactionable_output", "critique": "Vague language (improve, properly, make sure) with no measurable anchor.", "result": "Fail"}
 {"trace_id": "T029", "failure_mode": "unactionable_output", "critique": "Vague language (consistently, edge cases) with no measurable anchor.", "result": "Fail"}
 {"trace_id": "T030", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
 {"trace_id": "T031", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
-{"trace_id": "T032", "failure_mode": "unactionable_output", "critique": "Vague language (improve, address) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T032", "failure_mode": "unactionable_output", "critique": "Vague language (as expected, reduce, frustration) with no measurable anchor.", "result": "Fail"}
 {"trace_id": "T033", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
 {"trace_id": "T034", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
 {"trace_id": "T035", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
-{"trace_id": "T036", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
-{"trace_id": "T037", "failure_mode": "unactionable_output", "critique": "No acceptance criteria present.", "result": "Fail"}
-{"trace_id": "T038", "failure_mode": "unactionable_output", "critique": "Vague language (better, ensure a, underlying issue) with no measurable anchor.", "result": "Fail"}
-{"trace_id": "T039", "failure_mode": "unactionable_output", "critique": "Vague language (better, ensure a, underlying issue) with no measurable anchor.", "result": "Fail"}
-{"trace_id": "T040", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
-{"trace_id": "T041", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
-{"trace_id": "T042", "failure_mode": "unactionable_output", "critique": "Vague language (improve, properly, make sure) with no measurable anchor.", "result": "Fail"}
-{"trace_id": "T043", "failure_mode": "unactionable_output", "critique": "Vague language (improve, properly, make sure) with no measurable anchor.", "result": "Fail"}
-{"trace_id": "T044", "failure_mode": "unactionable_output", "critique": "Vague language (signs off) with no measurable anchor.", "result": "Fail"}
-{"trace_id": "T045", "failure_mode": "unactionable_output", "critique": "Vague language (signs off) with no measurable anchor.", "result": "Fail"}
-{"trace_id": "T046", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
-{"trace_id": "T047", "failure_mode": "unactionable_output", "critique": "No acceptance criteria present.", "result": "Fail"}
+{"trace_id": "T036", "failure_mode": "unactionable_output", "critique": "Vague language (as expected, reduce, frustration) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T037", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
+{"trace_id": "T038", "failure_mode": "unactionable_output", "critique": "Vague language (improve, properly, make sure) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T039", "failure_mode": "unactionable_output", "critique": "Vague language (as expected, reduce, frustration) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T040", "failure_mode": "unactionable_output", "critique": "Vague language (improve, properly, make sure) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T041", "failure_mode": "unactionable_output", "critique": "Vague language (improve, properly, make sure) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T042", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
+{"trace_id": "T043", "failure_mode": "unactionable_output", "critique": "Vague language (consistently, edge cases) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T044", "failure_mode": "unactionable_output", "critique": "Vague language (better, ensure a, underlying issue) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T045", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
+{"trace_id": "T046", "failure_mode": "unactionable_output", "critique": "Vague language (improve, properly, make sure) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T047", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
 {"trace_id": "T048", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
-{"trace_id": "T049", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
-{"trace_id": "T050", "failure_mode": "unactionable_output", "critique": "Vague language (acceptable, confirms) with no measurable anchor.", "result": "Fail"}
-{"trace_id": "T051", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
+{"trace_id": "T049", "failure_mode": "unactionable_output", "critique": "No acceptance criteria present.", "result": "Fail"}
+{"trace_id": "T050", "failure_mode": "unactionable_output", "critique": "Vague language (consistently, edge cases) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T051", "failure_mode": "unactionable_output", "critique": "Vague language (acceptable, confirms) with no measurable anchor.", "result": "Fail"}
 {"trace_id": "T052", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
-{"trace_id": "T053", "failure_mode": "unactionable_output", "critique": "Vague language (as expected, reduce, frustration) with no measurable anchor.", "result": "Fail"}
-{"trace_id": "T054", "failure_mode": "unactionable_output", "critique": "Vague language (improve, properly, make sure) with no measurable anchor.", "result": "Fail"}
-{"trace_id": "T055", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
-{"trace_id": "T056", "failure_mode": "unactionable_output", "critique": "Vague language (as expected, reduce, frustration) with no measurable anchor.", "result": "Fail"}
-{"trace_id": "T057", "failure_mode": "unactionable_output", "critique": "Vague language (improve, address) with no measurable anchor.", "result": "Fail"}
-{"trace_id": "T058", "failure_mode": "unactionable_output", "critique": "Vague language (consistently, edge cases) with no measurable anchor.", "result": "Fail"}
-{"trace_id": "T059", "failure_mode": "unactionable_output", "critique": "Vague language (improve, properly, make sure) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T053", "failure_mode": "unactionable_output", "critique": "Vague language (improve, address) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T054", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
+{"trace_id": "T055", "failure_mode": "unactionable_output", "critique": "Vague language (as expected, reduce, frustration) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T056", "failure_mode": "unactionable_output", "critique": "Vague language (improve, properly, make sure) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T057", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
+{"trace_id": "T058", "failure_mode": "unactionable_output", "critique": "Vague language (as expected, reduce, frustration) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T059", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
 {"trace_id": "T060", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
-{"trace_id": "T061", "failure_mode": "unactionable_output", "critique": "Vague language (as expected, reduce, frustration) with no measurable anchor.", "result": "Fail"}
-{"trace_id": "T062", "failure_mode": "unactionable_output", "critique": "Vague language (improve, properly, make sure) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T061", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
+{"trace_id": "T062", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
 {"trace_id": "T063", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
-{"trace_id": "T064", "failure_mode": "unactionable_output", "critique": "Vague language (improve, address) with no measurable anchor.", "result": "Fail"}
-{"trace_id": "T065", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
+{"trace_id": "T064", "failure_mode": "unactionable_output", "critique": "Vague language (consistently, edge cases) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T065", "failure_mode": "unactionable_output", "critique": "Vague language (acceptable, confirms) with no measurable anchor.", "result": "Fail"}
 {"trace_id": "T066", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
-{"trace_id": "T067", "failure_mode": "unactionable_output", "critique": "Vague language (improve, properly, make sure) with no measurable anchor.", "result": "Fail"}
-{"trace_id": "T068", "failure_mode": "unactionable_output", "critique": "Vague language (better, ensure a, underlying issue) with no measurable anchor.", "result": "Fail"}
-{"trace_id": "T069", "failure_mode": "unactionable_output", "critique": "Vague language (consistently, edge cases) with no measurable anchor.", "result": "Fail"}
-{"trace_id": "T070", "failure_mode": "unactionable_output", "critique": "Vague language (consistently, edge cases) with no measurable anchor.", "result": "Fail"}
-{"trace_id": "T071", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
-{"trace_id": "T072", "failure_mode": "unactionable_output", "critique": "Vague language (consistently) with no measurable anchor.", "result": "Fail"}
-{"trace_id": "T073", "failure_mode": "unactionable_output", "critique": "Vague language (consistently, edge cases) with no measurable anchor.", "result": "Fail"}
-{"trace_id": "T074", "failure_mode": "unactionable_output", "critique": "Vague language (better, ensure a, underlying issue) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T067", "failure_mode": "unactionable_output", "critique": "Vague language (improve, address) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T068", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
+{"trace_id": "T069", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
+{"trace_id": "T070", "failure_mode": "unactionable_output", "critique": "Vague language (improve, properly, make sure) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T071", "failure_mode": "unactionable_output", "critique": "Vague language (better, ensure a, underlying issue) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T072", "failure_mode": "unactionable_output", "critique": "Vague language (as expected, reduce, frustration) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T073", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
+{"trace_id": "T074", "failure_mode": "unactionable_output", "critique": "Vague language (as expected, reduce, frustration) with no measurable anchor.", "result": "Fail"}
 {"trace_id": "T075", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
-{"trace_id": "T076", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
+{"trace_id": "T076", "failure_mode": "unactionable_output", "critique": "Vague language (as expected, reduce, frustration) with no measurable anchor.", "result": "Fail"}
 {"trace_id": "T077", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
 {"trace_id": "T078", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
 {"trace_id": "T079", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
 {"trace_id": "T080", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
-{"trace_id": "T081", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
-{"trace_id": "T082", "failure_mode": "unactionable_output", "critique": "Vague language (better, ensure a, underlying issue) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T081", "failure_mode": "unactionable_output", "critique": "Vague language (better, ensure a, underlying issue) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T082", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
 {"trace_id": "T083", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
-{"trace_id": "T084", "failure_mode": "unactionable_output", "critique": "Vague language (acceptable, confirms) with no measurable anchor.", "result": "Fail"}
-{"trace_id": "T085", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
-{"trace_id": "T086", "failure_mode": "unactionable_output", "critique": "Vague language (as expected, reduce, frustration) with no measurable anchor.", "result": "Fail"}
-{"trace_id": "T087", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
-{"trace_id": "T088", "failure_mode": "unactionable_output", "critique": "Vague language (improve, address) with no measurable anchor.", "result": "Fail"}
-{"trace_id": "T089", "failure_mode": "unactionable_output", "critique": "Vague language (consistently, edge cases) with no measurable anchor.", "result": "Fail"}
-{"trace_id": "T090", "failure_mode": "unactionable_output", "critique": "Vague language (signs off) with no measurable anchor.", "result": "Fail"}
-{"trace_id": "T091", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
-{"trace_id": "T092", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
-{"trace_id": "T093", "failure_mode": "unactionable_output", "critique": "Vague language (improve, address) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T084", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
+{"trace_id": "T085", "failure_mode": "unactionable_output", "critique": "Vague language (signs off) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T086", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
+{"trace_id": "T087", "failure_mode": "unactionable_output", "critique": "Vague language (acceptable, confirms) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T088", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
+{"trace_id": "T089", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
+{"trace_id": "T090", "failure_mode": "unactionable_output", "critique": "Vague language (improve, address) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T091", "failure_mode": "unactionable_output", "critique": "Vague language (consistently) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T092", "failure_mode": "unactionable_output", "critique": "Vague language (consistently) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T093", "failure_mode": "unactionable_output", "critique": "Vague language (consistently, edge cases) with no measurable anchor.", "result": "Fail"}
 {"trace_id": "T094", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
-{"trace_id": "T095", "failure_mode": "unactionable_output", "critique": "Vague language (improve, properly, make sure) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T095", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
 {"trace_id": "T096", "failure_mode": "unactionable_output", "critique": "Vague language (signs off) with no measurable anchor.", "result": "Fail"}
-{"trace_id": "T097", "failure_mode": "unactionable_output", "critique": "Vague language (improve, properly, make sure) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T097", "failure_mode": "unactionable_output", "critique": "Vague language (as expected, reduce, frustration) with no measurable anchor.", "result": "Fail"}
 {"trace_id": "T098", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
 {"trace_id": "T099", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
-{"trace_id": "T100", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
-{"trace_id": "T101", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
-{"trace_id": "T102", "failure_mode": "unactionable_output", "critique": "Vague language (signs off) with no measurable anchor.", "result": "Fail"}
-{"trace_id": "T103", "failure_mode": "unactionable_output", "critique": "Vague language (signs off) with no measurable anchor.", "result": "Fail"}
-{"trace_id": "T104", "failure_mode": "unactionable_output", "critique": "Vague language (acceptable, confirms) with no measurable anchor.", "result": "Fail"}
-{"trace_id": "T105", "failure_mode": "unactionable_output", "critique": "Vague language (improve, properly, make sure) with no measurable anchor.", "result": "Fail"}
-{"trace_id": "T106", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
-{"trace_id": "T107", "failure_mode": "unactionable_output", "critique": "Vague language (improve, properly, make sure) with no measurable anchor.", "result": "Fail"}
-{"trace_id": "T108", "failure_mode": "unactionable_output", "critique": "Vague language (better, ensure a, underlying issue) with no measurable anchor.", "result": "Fail"}
-{"trace_id": "T109", "failure_mode": "unactionable_output", "critique": "Vague language (signs off) with no measurable anchor.", "result": "Fail"}
-{"trace_id": "T110", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
+{"trace_id": "T100", "failure_mode": "unactionable_output", "critique": "Vague language (as expected, reduce, frustration) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T101", "failure_mode": "unactionable_output", "critique": "Vague language (as expected, reduce, frustration) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T102", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
+{"trace_id": "T103", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
+{"trace_id": "T104", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
+{"trace_id": "T105", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
+{"trace_id": "T106", "failure_mode": "unactionable_output", "critique": "Vague language (better, ensure a, underlying issue) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T107", "failure_mode": "unactionable_output", "critique": "Vague language (improve, address) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T108", "failure_mode": "unactionable_output", "critique": "Vague language (consistently, edge cases) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T109", "failure_mode": "unactionable_output", "critique": "Vague language (as expected, reduce, frustration) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T110", "failure_mode": "unactionable_output", "critique": "Vague language (better, ensure a, underlying issue) with no measurable anchor.", "result": "Fail"}
 {"trace_id": "T111", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
-{"trace_id": "T112", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
+{"trace_id": "T112", "failure_mode": "unactionable_output", "critique": "Vague language (better, ensure a, underlying issue) with no measurable anchor.", "result": "Fail"}
 {"trace_id": "T113", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
-{"trace_id": "T114", "failure_mode": "unactionable_output", "critique": "Vague language (better, ensure a, underlying issue) with no measurable anchor.", "result": "Fail"}
-{"trace_id": "T115", "failure_mode": "unactionable_output", "critique": "Vague language (as expected, reduce, frustration) with no measurable anchor.", "result": "Fail"}
-{"trace_id": "T116", "failure_mode": "unactionable_output", "critique": "Vague language (better, ensure a, underlying issue) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T114", "failure_mode": "unactionable_output", "critique": "Vague language (improve, address) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T115", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
+{"trace_id": "T116", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
 {"trace_id": "T117", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
-{"trace_id": "T118", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
-{"trace_id": "T119", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
-{"trace_id": "T120", "failure_mode": "unactionable_output", "critique": "Vague language (consistently, edge cases) with no measurable anchor.", "result": "Fail"}
-{"trace_id": "T121", "failure_mode": "unactionable_output", "critique": "Vague language (signs off) with no measurable anchor.", "result": "Fail"}
-{"trace_id": "T122", "failure_mode": "unactionable_output", "critique": "Vague language (as expected, reduce, frustration) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T118", "failure_mode": "unactionable_output", "critique": "Vague language (better, ensure a, underlying issue) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T119", "failure_mode": "unactionable_output", "critique": "Vague language (improve, address) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T120", "failure_mode": "unactionable_output", "critique": "Vague language (improve, properly, make sure) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T121", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
+{"trace_id": "T122", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
 {"trace_id": "T123", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
-{"trace_id": "T124", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
+{"trace_id": "T124", "failure_mode": "unactionable_output", "critique": "Vague language (improve, properly, make sure) with no measurable anchor.", "result": "Fail"}
 {"trace_id": "T125", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
-{"trace_id": "T126", "failure_mode": "unactionable_output", "critique": "Vague language (improve, address) with no measurable anchor.", "result": "Fail"}
-{"trace_id": "T127", "failure_mode": "unactionable_output", "critique": "Vague language (signs off) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T126", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
+{"trace_id": "T127", "failure_mode": "unactionable_output", "critique": "Vague language (improve, address) with no measurable anchor.", "result": "Fail"}
 {"trace_id": "T128", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
-{"trace_id": "T129", "failure_mode": "unactionable_output", "critique": "Vague language (consistently, edge cases) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T129", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
 {"trace_id": "T130", "failure_mode": "unactionable_output", "critique": "Vague language (consistently, edge cases) with no measurable anchor.", "result": "Fail"}
 {"trace_id": "T131", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
-{"trace_id": "T132", "failure_mode": "unactionable_output", "critique": "Vague language (improve, address) with no measurable anchor.", "result": "Fail"}
-{"trace_id": "T133", "failure_mode": "unactionable_output", "critique": "Vague language (improve, address) with no measurable anchor.", "result": "Fail"}
-{"trace_id": "T134", "failure_mode": "unactionable_output", "critique": "Vague language (better, ensure a, underlying issue) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T132", "failure_mode": "unactionable_output", "critique": "Vague language (improve, properly, make sure) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T133", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
+{"trace_id": "T134", "failure_mode": "unactionable_output", "critique": "Vague language (acceptable, confirms) with no measurable anchor.", "result": "Fail"}
 {"trace_id": "T135", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
-{"trace_id": "T136", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
-{"trace_id": "T137", "failure_mode": "unactionable_output", "critique": "Vague language (improve, properly, make sure) with no measurable anchor.", "result": "Fail"}
-{"trace_id": "T138", "failure_mode": "unactionable_output", "critique": "Vague language (better, ensure a, underlying issue) with no measurable anchor.", "result": "Fail"}
-{"trace_id": "T139", "failure_mode": "unactionable_output", "critique": "Vague language (as expected, reduce, frustration) with no measurable anchor.", "result": "Fail"}
-{"trace_id": "T140", "failure_mode": "unactionable_output", "critique": "Vague language (consistently, edge cases) with no measurable anchor.", "result": "Fail"}
-{"trace_id": "T141", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
-{"trace_id": "T142", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
-{"trace_id": "T143", "failure_mode": "unactionable_output", "critique": "Vague language (better, ensure a, underlying issue) with no measurable anchor.", "result": "Fail"}
-{"trace_id": "T144", "failure_mode": "unactionable_output", "critique": "Vague language (consistently, edge cases) with no measurable anchor.", "result": "Fail"}
-{"trace_id": "T145", "failure_mode": "unactionable_output", "critique": "No acceptance criteria present.", "result": "Fail"}
-{"trace_id": "T146", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
-{"trace_id": "T147", "failure_mode": "unactionable_output", "critique": "No acceptance criteria present.", "result": "Fail"}
-{"trace_id": "T148", "failure_mode": "unactionable_output", "critique": "Vague language (improve, address) with no measurable anchor.", "result": "Fail"}
-{"trace_id": "T149", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
+{"trace_id": "T136", "failure_mode": "unactionable_output", "critique": "Vague language (improve, address) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T137", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
+{"trace_id": "T138", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
+{"trace_id": "T139", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
+{"trace_id": "T140", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
+{"trace_id": "T141", "failure_mode": "unactionable_output", "critique": "Vague language (consistently, edge cases) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T142", "failure_mode": "unactionable_output", "critique": "Vague language (acceptable, confirms) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T143", "failure_mode": "unactionable_output", "critique": "Vague language (signs off) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T144", "failure_mode": "unactionable_output", "critique": "Vague language (acceptable, confirms) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T145", "failure_mode": "unactionable_output", "critique": "Vague language (improve, properly, make sure) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T146", "failure_mode": "unactionable_output", "critique": "Vague language (consistently, edge cases) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T147", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
+{"trace_id": "T148", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
+{"trace_id": "T149", "failure_mode": "unactionable_output", "critique": "Vague language (signs off) with no measurable anchor.", "result": "Fail"}
 {"trace_id": "T150", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
-{"trace_id": "T151", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
-{"trace_id": "T152", "failure_mode": "unactionable_output", "critique": "Vague language (better, ensure a, underlying issue) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T151", "failure_mode": "unactionable_output", "critique": "Vague language (better, ensure a, underlying issue) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T152", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
 {"trace_id": "T153", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
-{"trace_id": "T154", "failure_mode": "unactionable_output", "critique": "Vague language (as expected, reduce, frustration) with no measurable anchor.", "result": "Fail"}
-{"trace_id": "T155", "failure_mode": "unactionable_output", "critique": "Vague language (consistently, edge cases) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T154", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
+{"trace_id": "T155", "failure_mode": "unactionable_output", "critique": "Vague language (acceptable, confirms) with no measurable anchor.", "result": "Fail"}
 {"trace_id": "T156", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
-{"trace_id": "T157", "failure_mode": "unactionable_output", "critique": "Vague language (improve, address) with no measurable anchor.", "result": "Fail"}
-{"trace_id": "T158", "failure_mode": "unactionable_output", "critique": "No acceptance criteria present.", "result": "Fail"}
-{"trace_id": "T159", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
-{"trace_id": "T160", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
-{"trace_id": "T161", "failure_mode": "unactionable_output", "critique": "Vague language (better, ensure a, underlying issue) with no measurable anchor.", "result": "Fail"}
-{"trace_id": "T162", "failure_mode": "unactionable_output", "critique": "Vague language (improve, properly, make sure) with no measurable anchor.", "result": "Fail"}
-{"trace_id": "T163", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
-{"trace_id": "T164", "failure_mode": "unactionable_output", "critique": "Vague language (improve, properly, make sure) with no measurable anchor.", "result": "Fail"}
-{"trace_id": "T165", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
+{"trace_id": "T157", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
+{"trace_id": "T158", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
+{"trace_id": "T159", "failure_mode": "unactionable_output", "critique": "Vague language (acceptable, confirms) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T160", "failure_mode": "unactionable_output", "critique": "Vague language (improve, properly, make sure) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T161", "failure_mode": "unactionable_output", "critique": "Vague language (improve, address) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T162", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
+{"trace_id": "T163", "failure_mode": "unactionable_output", "critique": "Vague language (improve, address) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T164", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
+{"trace_id": "T165", "failure_mode": "unactionable_output", "critique": "Vague language (as expected, reduce, frustration) with no measurable anchor.", "result": "Fail"}
 {"trace_id": "T166", "failure_mode": "unactionable_output", "critique": "Vague language (better, ensure a, underlying issue) with no measurable anchor.", "result": "Fail"}
-{"trace_id": "T167", "failure_mode": "unactionable_output", "critique": "Vague language (acceptable, confirms) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T167", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
 {"trace_id": "T168", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
-{"trace_id": "T169", "failure_mode": "unactionable_output", "critique": "Vague language (improve, address) with no measurable anchor.", "result": "Fail"}
-{"trace_id": "T170", "failure_mode": "unactionable_output", "critique": "Vague language (improve, address) with no measurable anchor.", "result": "Fail"}
-{"trace_id": "T171", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
+{"trace_id": "T169", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
+{"trace_id": "T170", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
+{"trace_id": "T171", "failure_mode": "unactionable_output", "critique": "Vague language (signs off) with no measurable anchor.", "result": "Fail"}
 {"trace_id": "T172", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
 {"trace_id": "T173", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
 {"trace_id": "T174", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
-{"trace_id": "T175", "failure_mode": "unactionable_output", "critique": "Vague language (signs off) with no measurable anchor.", "result": "Fail"}
-{"trace_id": "T176", "failure_mode": "unactionable_output", "critique": "No acceptance criteria present.", "result": "Fail"}
-{"trace_id": "T177", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
-{"trace_id": "T178", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
-{"trace_id": "T179", "failure_mode": "unactionable_output", "critique": "Vague language (improve, address) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T175", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
+{"trace_id": "T176", "failure_mode": "unactionable_output", "critique": "Vague language (acceptable, confirms) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T177", "failure_mode": "unactionable_output", "critique": "Vague language (as expected, reduce, frustration) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T178", "failure_mode": "unactionable_output", "critique": "Vague language (signs off) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T179", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
 {"trace_id": "T180", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
-{"trace_id": "T181", "failure_mode": "unactionable_output", "critique": "Vague language (better, ensure a, underlying issue) with no measurable anchor.", "result": "Fail"}
-{"trace_id": "T182", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
-{"trace_id": "T183", "failure_mode": "unactionable_output", "critique": "Vague language (better, ensure a, underlying issue) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T181", "failure_mode": "unactionable_output", "critique": "Vague language (consistently, edge cases) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T182", "failure_mode": "unactionable_output", "critique": "Vague language (better, ensure a, underlying issue) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T183", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
 {"trace_id": "T184", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
 {"trace_id": "T185", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
-{"trace_id": "T186", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
-{"trace_id": "T187", "failure_mode": "unactionable_output", "critique": "Vague language (as expected, reduce, frustration) with no measurable anchor.", "result": "Fail"}
-{"trace_id": "T188", "failure_mode": "unactionable_output", "critique": "Vague language (improve, properly, make sure) with no measurable anchor.", "result": "Fail"}
-{"trace_id": "T189", "failure_mode": "unactionable_output", "critique": "Vague language (improve, properly, make sure) with no measurable anchor.", "result": "Fail"}
-{"trace_id": "T190", "failure_mode": "unactionable_output", "critique": "Vague language (improve, address) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T186", "failure_mode": "unactionable_output", "critique": "Vague language (improve, address) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T187", "failure_mode": "unactionable_output", "critique": "Vague language (better, ensure a, underlying issue) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T188", "failure_mode": "unactionable_output", "critique": "Vague language (better, ensure a, underlying issue) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T189", "failure_mode": "unactionable_output", "critique": "Vague language (as expected, reduce, frustration) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T190", "failure_mode": "unactionable_output", "critique": "Vague language (better, ensure a, underlying issue) with no measurable anchor.", "result": "Fail"}
 {"trace_id": "T191", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
-{"trace_id": "T192", "failure_mode": "unactionable_output", "critique": "Vague language (improve, address) with no measurable anchor.", "result": "Fail"}
-{"trace_id": "T193", "failure_mode": "unactionable_output", "critique": "Vague language (acceptable, confirms) with no measurable anchor.", "result": "Fail"}
-{"trace_id": "T194", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
-{"trace_id": "T195", "failure_mode": "unactionable_output", "critique": "Vague language (improve, address) with no measurable anchor.", "result": "Fail"}
-{"trace_id": "T196", "failure_mode": "unactionable_output", "critique": "Vague language (acceptable, confirms) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T192", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
+{"trace_id": "T193", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
+{"trace_id": "T194", "failure_mode": "unactionable_output", "critique": "Vague language (acceptable, confirms) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T195", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
+{"trace_id": "T196", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
 {"trace_id": "T197", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
-{"trace_id": "T198", "failure_mode": "unactionable_output", "critique": "Vague language (improve, properly, make sure) with no measurable anchor.", "result": "Fail"}
-{"trace_id": "T199", "failure_mode": "unactionable_output", "critique": "Vague language (improve, address) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T198", "failure_mode": "unactionable_output", "critique": "Vague language (consistently, edge cases) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T199", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
 {"trace_id": "T200", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
-{"trace_id": "T201", "failure_mode": "unactionable_output", "critique": "No acceptance criteria present.", "result": "Fail"}
-{"trace_id": "T202", "failure_mode": "unactionable_output", "critique": "Vague language (as expected, reduce, frustration) with no measurable anchor.", "result": "Fail"}
-{"trace_id": "T203", "failure_mode": "unactionable_output", "critique": "No acceptance criteria present.", "result": "Fail"}
-{"trace_id": "T204", "failure_mode": "unactionable_output", "critique": "Vague language (as expected, reduce, frustration) with no measurable anchor.", "result": "Fail"}
-{"trace_id": "T205", "failure_mode": "unactionable_output", "critique": "Vague language (signs off) with no measurable anchor.", "result": "Fail"}
-{"trace_id": "T206", "failure_mode": "unactionable_output", "critique": "Vague language (better, ensure a, underlying issue) with no measurable anchor.", "result": "Fail"}
-{"trace_id": "T207", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
+{"trace_id": "T201", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
+{"trace_id": "T202", "failure_mode": "unactionable_output", "critique": "Vague language (improve, address) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T203", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
+{"trace_id": "T204", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
+{"trace_id": "T205", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
+{"trace_id": "T206", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
+{"trace_id": "T207", "failure_mode": "unactionable_output", "critique": "Vague language (improve, address) with no measurable anchor.", "result": "Fail"}
 {"trace_id": "T208", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
-{"trace_id": "T209", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
-{"trace_id": "T210", "failure_mode": "unactionable_output", "critique": "Vague language (improve, properly, make sure) with no measurable anchor.", "result": "Fail"}
-{"trace_id": "T211", "failure_mode": "unactionable_output", "critique": "Vague language (signs off) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T209", "failure_mode": "unactionable_output", "critique": "Vague language (consistently, edge cases) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T210", "failure_mode": "unactionable_output", "critique": "Vague language (improve, address) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T211", "failure_mode": "unactionable_output", "critique": "Vague language (consistently, edge cases) with no measurable anchor.", "result": "Fail"}
 {"trace_id": "T212", "failure_mode": "unactionable_output", "critique": "Vague language (improve, properly, make sure) with no measurable anchor.", "result": "Fail"}
-{"trace_id": "T213", "failure_mode": "unactionable_output", "critique": "Vague language (acceptable, confirms) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T213", "failure_mode": "unactionable_output", "critique": "Vague language (signs off) with no measurable anchor.", "result": "Fail"}
 {"trace_id": "T214", "failure_mode": "unactionable_output", "critique": "Vague language (better, ensure a, underlying issue) with no measurable anchor.", "result": "Fail"}
 {"trace_id": "T215", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
 {"trace_id": "T216", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
 {"trace_id": "T217", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
-{"trace_id": "T218", "failure_mode": "unactionable_output", "critique": "Vague language (consistently, edge cases) with no measurable anchor.", "result": "Fail"}
-{"trace_id": "T219", "failure_mode": "unactionable_output", "critique": "Vague language (improve, properly, make sure) with no measurable anchor.", "result": "Fail"}
-{"trace_id": "T220", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
-{"trace_id": "T221", "failure_mode": "unactionable_output", "critique": "Vague language (as expected, reduce, frustration) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T218", "failure_mode": "unactionable_output", "critique": "Vague language (signs off) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T219", "failure_mode": "unactionable_output", "critique": "Vague language (better, ensure a, underlying issue) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T220", "failure_mode": "unactionable_output", "critique": "Vague language (improve, properly, make sure) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T221", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
 {"trace_id": "T222", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
 {"trace_id": "T223", "failure_mode": "unactionable_output", "critique": "Vague language (improve, properly, make sure) with no measurable anchor.", "result": "Fail"}
 {"trace_id": "T224", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
-{"trace_id": "T225", "failure_mode": "unactionable_output", "critique": "Vague language (consistently, edge cases) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T225", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
 {"trace_id": "T226", "failure_mode": "unactionable_output", "critique": "Vague language (as expected, reduce, frustration) with no measurable anchor.", "result": "Fail"}
-{"trace_id": "T227", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
+{"trace_id": "T227", "failure_mode": "unactionable_output", "critique": "Vague language (consistently, edge cases) with no measurable anchor.", "result": "Fail"}
 {"trace_id": "T228", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
-{"trace_id": "T229", "failure_mode": "unactionable_output", "critique": "Vague language (improve, address) with no measurable anchor.", "result": "Fail"}
-{"trace_id": "T230", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
-{"trace_id": "T231", "failure_mode": "unactionable_output", "critique": "Vague language (improve, properly, make sure) with no measurable anchor.", "result": "Fail"}
-{"trace_id": "T232", "failure_mode": "unactionable_output", "critique": "Vague language (as expected, reduce, frustration) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T229", "failure_mode": "unactionable_output", "critique": "Vague language (consistently, edge cases) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T230", "failure_mode": "unactionable_output", "critique": "Vague language (as expected, reduce, frustration) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T231", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
+{"trace_id": "T232", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
 {"trace_id": "T233", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
 {"trace_id": "T234", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
-{"trace_id": "T235", "failure_mode": "unactionable_output", "critique": "Vague language (better, ensure a, underlying issue) with no measurable anchor.", "result": "Fail"}
-{"trace_id": "T236", "failure_mode": "unactionable_output", "critique": "Vague language (acceptable, confirms) with no measurable anchor.", "result": "Fail"}
-{"trace_id": "T237", "failure_mode": "unactionable_output", "critique": "Vague language (acceptable, confirms) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T235", "failure_mode": "unactionable_output", "critique": "Vague language (improve, address) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T236", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
+{"trace_id": "T237", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
 {"trace_id": "T238", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
 {"trace_id": "T239", "failure_mode": "unactionable_output", "critique": "Vague language (improve, properly, make sure) with no measurable anchor.", "result": "Fail"}
-{"trace_id": "T240", "failure_mode": "unactionable_output", "critique": "Vague language (as expected, reduce, frustration) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T240", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
+{"trace_id": "T241", "failure_mode": "unactionable_output", "critique": "Vague language (improve, properly, make sure) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T242", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
+{"trace_id": "T243", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
+{"trace_id": "T244", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
+{"trace_id": "T245", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
+{"trace_id": "T246", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
+{"trace_id": "T247", "failure_mode": "unactionable_output", "critique": "Vague language (improve, properly, make sure) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T248", "failure_mode": "unactionable_output", "critique": "Vague language (improve, address) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T249", "failure_mode": "unactionable_output", "critique": "Vague language (improve, properly, make sure) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T250", "failure_mode": "unactionable_output", "critique": "No acceptance criteria present.", "result": "Fail"}
+{"trace_id": "T251", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
+{"trace_id": "T252", "failure_mode": "unactionable_output", "critique": "Vague language (signs off) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T253", "failure_mode": "unactionable_output", "critique": "Vague language (consistently, edge cases) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T254", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
+{"trace_id": "T255", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
+{"trace_id": "T256", "failure_mode": "unactionable_output", "critique": "Vague language (improve, address) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T257", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
+{"trace_id": "T258", "failure_mode": "unactionable_output", "critique": "Vague language (better, ensure a, underlying issue) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T259", "failure_mode": "unactionable_output", "critique": "Vague language (acceptable, confirms) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T260", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
+{"trace_id": "T261", "failure_mode": "unactionable_output", "critique": "Vague language (acceptable, confirms) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T262", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
+{"trace_id": "T263", "failure_mode": "unactionable_output", "critique": "Vague language (acceptable, confirms) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T264", "failure_mode": "unactionable_output", "critique": "Vague language (improve, properly, make sure) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T265", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
+{"trace_id": "T266", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
+{"trace_id": "T267", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
+{"trace_id": "T268", "failure_mode": "unactionable_output", "critique": "No acceptance criteria present.", "result": "Fail"}
+{"trace_id": "T269", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
+{"trace_id": "T270", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
+{"trace_id": "T271", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
+{"trace_id": "T272", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
+{"trace_id": "T273", "failure_mode": "unactionable_output", "critique": "No acceptance criteria present.", "result": "Fail"}
+{"trace_id": "T274", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
+{"trace_id": "T275", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
+{"trace_id": "T276", "failure_mode": "unactionable_output", "critique": "Vague language (as expected, reduce, frustration) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T277", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
+{"trace_id": "T278", "failure_mode": "unactionable_output", "critique": "Vague language (acceptable, confirms) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T279", "failure_mode": "unactionable_output", "critique": "Vague language (signs off) with no measurable anchor.", "result": "Fail"}
+{"trace_id": "T280", "failure_mode": "unactionable_output", "critique": "Criteria state a verifiable condition.", "result": "Pass"}
