@@ -21,6 +21,7 @@ Writes dataset/judge_verdicts.jsonl.
 Standard library only.
 """
 
+import argparse
 import hashlib
 import json
 import re
@@ -66,9 +67,22 @@ def judge(criteria):
 
 
 def main():
-    traces_path = DATASET / "traces.jsonl"
-    traces = [json.loads(line) for line in traces_path.open()]
-    out = DATASET / "judge_verdicts.jsonl"
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--set", dest="which", choices=["main", "validation"],
+                        default="validation",
+                        help="which dataset to judge (default: validation, used by Lab 3)")
+    args = parser.parse_args()
+
+    prefix = "validation_" if args.which == "validation" else ""
+    traces_path = DATASET / f"{prefix}traces.jsonl"
+    if not traces_path.exists():
+        print(f"No {traces_path.name}. Generate it first:")
+        flag = " --validation-set" if args.which == "validation" else ""
+        print(f"    python3 tools/generate_dataset.py{flag}")
+        raise SystemExit(1)
+
+    traces = [json.loads(line) for line in traces_path.read_text().splitlines()]
+    out = DATASET / f"{prefix}judge_verdicts.jsonl"
     with out.open("w") as f:
         f.write(json.dumps({"_meta": {"source_sha": traces_fingerprint(traces_path)}}) + "\n")
         for t in traces:

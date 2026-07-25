@@ -6,11 +6,27 @@ Synthetic. Every company, person, email, and phone number is invented.
 
 ## Files
 
+**Main set** (Labs 1 and 4). Natural failure prevalence.
+
 | File | Contents |
 |------|----------|
 | `traces.jsonl` | 200 traces: source feedback plus Signal's ticket output |
 | `answer_key.jsonl` | Ground-truth planted failures per trace |
-| `judge_verdicts.jsonl` | Reference judge output for `unactionable_output` |
+| `judge_verdicts.jsonl` | Reference judge output |
+
+**Validation set** (Lab 3). Class-balanced on the judged mode.
+
+| File | Contents |
+|------|----------|
+| `validation_traces.jsonl` | 240 traces, `unactionable_output` at ~50% |
+| `validation_answer_key.jsonl` | Ground truth |
+| `validation_judge_verdicts.jsonl` | Reference judge output |
+
+Two sets exist because one cannot do both jobs. At natural prevalence the test
+split holds about 10 Fail examples, and a TNR resting on 10 examples swings 10
+points per case. The validation set oversamples so TNR is measurable. That same
+oversampling makes its pass rate meaningless as a product number, so Lab 3
+calibrates on the validation set and applies the correction to the main set.
 
 ## Trace schema
 
@@ -47,6 +63,20 @@ Fields in `output` may be missing or malformed. That is `schema_violation`.
 
 Empty `failures` means a clean trace.
 
+## Where the failure modes came from
+
+They were constructed, not observed. No error analysis on a real product
+produced this list; each mode was chosen to teach something.
+
+This is the dataset's main limitation and Lab 1 states it up front, because the
+lab's own advice is to never start from a pre-defined list. Treat the seven as
+a teaching set, not a taxonomy to reuse.
+
+`pii_leak` in particular is sized for prioritization practice, not detector
+building. It appears in roughly 9 of 200 traces, which is enough to teach that
+frequency ranking misleads and nowhere near enough to validate a PII detector
+against. If you want to build one, generate a larger set first.
+
 ## How ground truth is exact
 
 Failures are injected programmatically in `tools/generate_dataset.py` at
@@ -60,9 +90,16 @@ scored against a moving target while learning the loop.
 ## Regenerating
 
 ```bash
-python3 tools/generate_dataset.py --n 200 --seed 7
-python3 tools/reference_judge.py
+python3 tools/generate_dataset.py                      # main set
+python3 tools/generate_dataset.py --validation-set     # balanced set
+python3 tools/reference_judge.py --set main
+python3 tools/reference_judge.py --set validation
 ```
+
+Regenerate traces without rerunning the judge and the verdict files go stale.
+`reference_judge.py` stamps a hash of the traces it read, and
+`validate_judge.py` refuses to score a mismatch rather than reporting numbers
+built from two different datasets.
 
 Seeded and deterministic. A different `--seed` produces a different dataset with
 the same failure-rate targets, which is how you get a fresh set after you have

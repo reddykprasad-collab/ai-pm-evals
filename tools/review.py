@@ -28,7 +28,7 @@ W = 78
 
 
 def load_traces():
-    return [json.loads(line) for line in TRACES.open()]
+    return [json.loads(line) for line in TRACES.read_text().splitlines()]
 
 
 def load_labels():

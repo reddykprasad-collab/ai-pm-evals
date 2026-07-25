@@ -73,7 +73,7 @@ def main():
         print("A template is at labs/my_taxonomy.template.json")
         return
 
-    key = {json.loads(l)["trace_id"]: json.loads(l) for l in KEY.open()}
+    key = {json.loads(l)["trace_id"]: json.loads(l) for l in KEY.read_text().splitlines()}
     labels = json.loads(LABELS.read_text())
     tax = json.loads(TAXONOMY.read_text())
 

@@ -107,6 +107,12 @@ About 42% of traces are clean.
 by consequence. Anyone who prioritizes purely by failure rate will rank it near
 the bottom, and the scorecard will say so.
 
+**These modes were constructed, not observed.** No error analysis on a real
+product produced this list. Each was chosen to teach something, which is the
+opposite of how a taxonomy should be built, and Lab 1 tells you so before you
+start. The method transfers. This particular seven does not. Treat them as a
+teaching set, never as a checklist for your own product.
+
 ## Why there is no composite score
 
 The scorecard reports four numbers and refuses to average them: coverage,
@@ -161,6 +167,14 @@ What this repo contributes is the practice environment, not the method.
 Standard library only, by design. A PM on a locked-down work laptop should be
 able to run all of this.
 
+```bash
+python3 -m unittest discover -s tests
+```
+
+29 tests, no dependencies. The suite exists because two silent-failure bugs
+shipped in the first version, and both would have been caught by three lines of
+assertion. A repo about verification with no tests of its own was not defensible.
+
 ## Claude Code skills
 
 If you use Claude Code, `skills/` has three skills that run these workflows on
@@ -168,8 +182,8 @@ your own product rather than the sample one. Copy them into `.claude/skills/`.
 
 ## Do not read this first
 
-`dataset/answer_key.jsonl` is the ground truth. Reading it before Lab 1 wastes
-the exercise.
+`dataset/answer_key.jsonl` and `dataset/validation_answer_key.jsonl` are the
+ground truth. Reading either before Lab 1 wastes the exercise.
 
 ## License
 

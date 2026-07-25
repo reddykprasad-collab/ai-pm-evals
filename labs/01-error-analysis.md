@@ -19,6 +19,24 @@ That is the actual starting position of AI product work, and the instinct most
 people have is to guess at a list of problems and go looking for them. Do not.
 The list you write before reading traces is a list of what you already believe.
 
+## One thing to know before you start
+
+The seven failure modes in this dataset were constructed, not observed. Nobody
+ran error analysis on a real feedback-triage tool and found them. They were
+chosen because each teaches something specific.
+
+That is a real limitation and it cuts against the advice below. This lab tells
+you never to start from a pre-defined list of failures, and the dataset you are
+practicing on was built from exactly such a list.
+
+Two consequences. The modes here are plausible, not representative, so do not
+carry them to your own product as a checklist. And the exercise is easier than
+real error analysis, because every failure was planted to be findable. Real
+traces contain ambiguity, disagreement, and failures nobody has a name for.
+
+What transfers is the method: read first, describe what you see, group by root
+cause, rank by consequence. What does not transfer is this particular seven.
+
 ## Step 1: Read traces (25 min)
 
 ```bash

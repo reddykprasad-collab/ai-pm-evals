@@ -27,13 +27,25 @@ domains would extend reach, especially:
 Follow the same shape: realistic source material, a clean derivation, planted
 failures with exact ground truth.
 
+## Run the tests
+
+```bash
+python3 -m unittest discover -s tests
+```
+
+Green before you open a PR. If you change the correction math, the split logic,
+or the generator, add a test. Two silent-failure bugs shipped in v1 and both
+were three lines of assertion away from being caught.
+
 ## Keep the constraints
 
 Two rules that are not up for negotiation, because they are what makes this
 usable by the intended audience:
 
-1. **Standard library only.** No pandas, no numpy, no sklearn, no requests. A PM
-   on a locked-down laptop must be able to run everything.
+1. **Standard library only.** No pandas, no numpy, no sklearn, no requests, and
+   no pytest. A PM on a locked-down laptop must be able to run everything,
+   tests included. Tests that need a dependency the tools claim not to need
+   leave the claim untested.
 2. **No API key required.** Every lab completes offline. Bring-your-own-key is an
    optional path, never a prerequisite.
 

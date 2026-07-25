@@ -25,9 +25,7 @@ import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
-TRACES = REPO / "dataset" / "traces.jsonl"
-KEY = REPO / "dataset" / "answer_key.jsonl"
-DEFAULT_VERDICTS = REPO / "dataset" / "judge_verdicts.jsonl"
+DATASET = REPO / "dataset"
 
 MODE = "unactionable_output"
 W = 78
@@ -99,22 +97,38 @@ def bootstrap_ci(pairs, p_obs, n_boot=2000, seed=1):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--verdicts", default=str(DEFAULT_VERDICTS))
+    parser.add_argument("--verdicts", default=None)
+    parser.add_argument("--set", dest="which", choices=["main", "validation"],
+                        default="validation",
+                        help="dataset to validate against (default: validation)")
+    parser.add_argument("--show-splits", action="store_true",
+                        help="print the train split so you can pick few-shot examples")
     args = parser.parse_args()
 
-    vpath = Path(args.verdicts)
+    prefix = "validation_" if args.which == "validation" else ""
+    TRACES = DATASET / f"{prefix}traces.jsonl"
+    KEY = DATASET / f"{prefix}answer_key.jsonl"
+
+    if not TRACES.exists():
+        flag = " --validation-set" if args.which == "validation" else ""
+        print(f"No {TRACES.name}. Generate it first:")
+        print(f"    python3 tools/generate_dataset.py{flag}")
+        return
+
+    vpath = Path(args.verdicts) if args.verdicts else DATASET / f"{prefix}judge_verdicts.jsonl"
     if not vpath.is_absolute():
         vpath = REPO / vpath
     if not vpath.exists():
         print(f"No verdict file at {vpath}")
-        print("Generate the reference judge with: python3 tools/reference_judge.py")
+        print(f"Generate the reference judge with: "
+              f"python3 tools/reference_judge.py --set {args.which}")
         return
 
-    key = {json.loads(l)["trace_id"]: json.loads(l) for l in KEY.open()}
+    key = {json.loads(l)["trace_id"]: json.loads(l) for l in KEY.read_text().splitlines()}
 
     verdicts = {}
     meta = None
-    for line in vpath.open():
+    for line in vpath.read_text().splitlines():
         rec = json.loads(line)
         if "_meta" in rec:
             meta = rec["_meta"]
@@ -154,6 +168,24 @@ def main():
     print("  Putting dev or test examples in the prompt is data leakage: the")
     print("  judge would be graded on examples it was shown the answers to.")
 
+    if args.show_splits:
+        traces = {json.loads(l)["trace_id"]: json.loads(l) for l in TRACES.read_text().splitlines()}
+        print("\n" + "-" * W)
+        print("TRAIN SPLIT  (the only IDs you may quote in a judge prompt)")
+        print("-" * W)
+        for tid in sorted(train):
+            crit = traces[tid]["output"].get("acceptance_criteria", [])
+            print(f"\n  {tid}   true label: {human[tid]}")
+            if not crit:
+                print("    <no acceptance criteria>")
+            for c in crit:
+                print(f"    - {c}")
+        n_fail = sum(1 for t in train if human[t] == "Fail")
+        print(f"\n  {n_fail} Fail / {len(train) - n_fail} Pass available as few-shot examples.")
+        print("  Pick one clear Pass, one clear Fail, and one borderline case.")
+        print(f"\n  Every other ID in this dataset is off limits for your prompt.")
+        return
+
     for label, subset in (("DEV", dev), ("TEST", test)):
         pairs = [(human[t], verdicts[t]) for t in subset]
         tpr, tnr, (tp, fn, tn, fp) = rates(pairs)
@@ -184,17 +216,45 @@ def main():
     if len(misses) > 8:
         print(f"  ... and {len(misses) - 8} more")
 
-    # The payoff: what the raw number hides.
+    # The payoff. Calibrate on this set, then apply the correction to the set
+    # that has the product's natural failure prevalence.
+    #
+    # The validation set deliberately oversamples the judged mode so TNR rests
+    # on enough Fail examples. That same oversampling makes its own pass rate
+    # meaningless as a product number. Correcting a rate measured on an
+    # enriched sample estimates the enriched sample, not the product.
     test_pairs = [(human[t], verdicts[t]) for t in test]
     tpr_t, tnr_t, _ = rates(test_pairs)
-    unlabeled = [t for t in ids if t not in test]
-    p_obs = sum(1 for t in unlabeled if verdicts[t] == "Pass") / len(unlabeled)
+
+    main_traces = DATASET / "traces.jsonl"
+    main_verdicts_path = DATASET / "judge_verdicts.jsonl"
+    main_key_path = DATASET / "answer_key.jsonl"
+    if not (main_verdicts_path.exists() and main_key_path.exists()):
+        print("\n  Main-set verdicts missing. Generate them to see the correction:")
+        print("      python3 tools/reference_judge.py --set main")
+        return
+
+    main_verdicts = {}
+    for line in main_verdicts_path.read_text().splitlines():
+        rec = json.loads(line)
+        if "_meta" not in rec:
+            main_verdicts[rec["trace_id"]] = rec["result"]
+    main_key = {json.loads(l)["trace_id"]: json.loads(l) for l in main_key_path.read_text().splitlines()}
+
+    p_obs = sum(1 for r in main_verdicts.values() if r == "Pass") / len(main_verdicts)
     theta = rogan_gladen(p_obs, tpr_t, tnr_t)
     lo, hi = bootstrap_ci(test_pairs, p_obs)
+
+    # Only knowable because this is a simulator. In production you would never
+    # have this number, which is the entire reason the correction exists.
+    actual = sum(1 for k in main_key.values()
+                 if MODE not in k["failures"]) / len(main_key)
 
     print("\n" + "=" * W)
     print("  WHAT YOU REPORT TO YOUR TEAM")
     print("=" * W)
+    print(f"\n  Calibrated on: {len(test)} held-out examples from the validation set")
+    print(f"  Applied to:    {len(main_verdicts)} traces at natural prevalence")
     print(f"\n  Raw judge pass rate:        {p_obs:.1%}")
     if theta is not None:
         print(f"  Bias-corrected true rate:   {theta:.1%}")
@@ -210,8 +270,39 @@ def main():
             print(f"  between {lo:.0%} and {hi:.0%}'. If your ship threshold sits inside")
             print("  that band, you do not have the evidence to make the call yet.")
             print("  The fix is more labeled data, not a more confident sentence.")
+
+        # Grade the correction itself. Only possible in a simulator.
+        print("\n" + "-" * W)
+        print(f"  Ground truth (this dataset only): {actual:.1%}")
+        raw_err = abs(p_obs - actual) * 100
+        cor_err = abs(theta - actual) * 100
+        print(f"    raw judge number was off by       {raw_err:5.1f} points")
+        print(f"    bias-corrected number was off by  {cor_err:5.1f} points")
+        inside = lo is not None and lo <= actual <= hi
+        print(f"    truth inside the 95% interval:    {'yes' if inside else 'no'}")
+
+        if cor_err > raw_err:
+            print("\n  Note: the correction landed further from truth than the raw")
+            print("  number on this run. That is expected behaviour, not a bug.")
+            print("  Correcting removes systematic bias but adds variance, because")
+            print("  TPR and TNR are themselves estimated from a finite sample. On")
+            print("  any single run it can overshoot. Across many runs it is")
+            print("  centred on the truth, while the raw number is not.")
+            print("\n  You could not have known the raw number was close. That is")
+            print("  the point: without the interval you had no way to tell.")
+        else:
+            print("\n  The correction moved the estimate toward the truth. It will not")
+            print("  always, since TPR and TNR are themselves estimates, but it is")
+            print("  centred on the truth across runs where the raw number is not.")
+
+        print("\n  In production this block does not exist. You never learn the true")
+        print("  rate, which is why a calibrated judge and an interval are the")
+        print("  closest thing to knowing that you get. The interval is the")
+        print("  deliverable. The point estimate on its own is decoration.")
     else:
-        print("  Correction invalid: this judge is no better than random.")
+        print("  Correction invalid: this judge carries no information.")
+        print("  TPR + TNR is at or below 1, so the formula cannot be inverted.")
+        print("  Fix the judge before reporting any number from it.")
 
     print("\n  Next: labs/04-ship-gate.md turns this into a release decision.\n")
 

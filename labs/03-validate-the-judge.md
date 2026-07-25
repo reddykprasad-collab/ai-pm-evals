@@ -29,6 +29,47 @@ before you measure.
 python3 tools/validate_judge.py
 ```
 
+## What this reference judge cannot teach you
+
+The judge you are about to validate is a regex, not an LLM. That is what makes
+this lab runnable with no API key, and it costs you three things worth naming.
+
+**Nondeterminism.** Run the reference judge twice, get identical output. An LLM
+judge will not. The same prompt against the same trace can flip verdicts on
+borderline cases, which means your measured TPR and TNR carry run-to-run noise
+this lab does not show you.
+
+**Prompt sensitivity.** Rewording a Fail definition can move an LLM judge
+several points. A regex only changes when you change the pattern.
+
+**Drift.** Providers update models without notice. A judge validated in March
+can quietly decay by June with no change on your side. This is why the
+methodology insists on pinning dated model versions and re-validating on a
+schedule. Nothing in this lab decays, so nothing here teaches you to expect it.
+
+The arithmetic below is identical either way. The habits around it are not.
+Treat validation as recurring, not as something you finish.
+
+## Two datasets, and why
+
+This lab uses `validation_traces.jsonl`, not the main set from Lab 1.
+
+The main set plants `unactionable_output` at its natural 13.5%. A 40% test split
+of 200 traces gives about 10 Fail examples, and TNR computed on 10 examples
+moves 10 points when a single case flips. That is not a measurement.
+
+The validation set oversamples the judged mode to roughly 50%, so the test split
+carries around 58 Fail examples. Enough to measure against.
+
+The catch, and it matters: a pass rate measured on a deliberately enriched
+sample describes the enriched sample, not the product. So the tool does this:
+
+- **Calibrate** TPR and TNR on the validation set, where the classes are balanced
+- **Apply** the correction to the main set, where prevalence is natural
+
+Calibrate on a balanced sample, apply to production. That split is the standard
+move, and getting it backwards produces a confident number about nothing.
+
 ## Splits
 
 Train 15%, dev 45%, test 40%.
@@ -97,13 +138,30 @@ The Rogan-Gladen estimator. The tool applies it using TPR and TNR from the
 That is the realistic case: a hundred labeled examples, tens of thousands of
 unlabeled production traces.
 
+## Grade the correction itself
+
+Because this is a simulator, the tool can do something you will never be able to
+do at work: print the true rate and show you how close each estimate landed.
+
+Read that block carefully, because it will sometimes report that the raw judge
+number was *closer* to the truth than the corrected one.
+
+That is not a bug. Correction removes systematic bias and adds variance, since
+TPR and TNR are themselves estimated from a finite sample. On any single run it
+can overshoot. Across many runs it is centred on the truth and the raw number
+is not.
+
+The honest takeaway is uncomfortable and worth sitting with: you could not have
+known the raw number was close. Without the interval you had no way to tell the
+difference between a lucky estimate and a good one.
+
 ## The confidence interval matters more
 
 The tool bootstraps a 95% interval by resampling the test set 2,000 times.
 
-You will see something like: corrected rate 87%, interval 81% to 94%.
+You will see something like: corrected rate 89%, interval 84% to 98%.
 
-Thirteen points wide. That is not a flaw in the method, it is the honest width
+Fourteen points wide. That is not a flaw in the method, it is the honest width
 of what you know from a test set that size.
 
 The consequence is concrete. If your launch bar is 90%, that bar sits inside

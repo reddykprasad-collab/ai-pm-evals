@@ -510,8 +510,8 @@ def plant(rng, ticket, scenario, source, modes, other_scenario, other_account):
     return ticket
 
 
-def choose_modes(rng):
-    modes = [m for m, rate in PLANT_RATES.items() if rng.random() < rate]
+def choose_modes(rng, rates):
+    modes = [m for m, rate in rates.items() if rng.random() < rate]
     # Two mutually exclusive rewrites of acceptance_criteria; keep the harder one.
     if "unactionable_output" in modes and "schema_violation" in modes and rng.random() < 0.5:
         modes.remove("unactionable_output")
@@ -520,15 +520,32 @@ def choose_modes(rng):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--n", type=int, default=200, help="number of traces")
+    parser.add_argument("--n", type=int, default=None, help="number of traces")
     parser.add_argument("--seed", type=int, default=7, help="random seed")
+    parser.add_argument(
+        "--validation-set",
+        action="store_true",
+        help="generate the class-balanced set Lab 3 uses to validate a judge",
+    )
     args = parser.parse_args()
+
+    # Lab 3 needs roughly 50 Fail examples in its test split to measure TNR
+    # reliably. At the natural 13.5% prevalence a 200-trace set yields about 10,
+    # which is why the main set cannot serve double duty. The validation set
+    # oversamples the judged mode on purpose.
+    rates = dict(PLANT_RATES)
+    prefix = ""
+    n = args.n or 200
+    if args.validation_set:
+        rates["unactionable_output"] = 0.50
+        prefix = "validation_"
+        n = args.n or 240
 
     rng = random.Random(args.seed)
     DATASET.mkdir(parents=True, exist_ok=True)
 
     traces, keys = [], []
-    for i in range(args.n):
+    for i in range(n):
         scenario = rng.choice(SCENARIOS)
         account = rng.choice(ACCOUNTS)
         other_scenario = rng.choice([s for s in SCENARIOS if s is not scenario])
@@ -536,7 +553,7 @@ def main():
 
         source = build_source(rng, scenario, account)
         ticket = build_clean_ticket(scenario, source)
-        modes = choose_modes(rng)
+        modes = choose_modes(rng, rates)
         ticket = plant(rng, ticket, scenario, source, modes, other_scenario, other_account)
 
         trace_id = f"T{i + 1:03d}"
@@ -549,21 +566,27 @@ def main():
             "overall": "Fail" if modes else "Pass",
         })
 
-    with (DATASET / "traces.jsonl").open("w") as f:
+    traces_file = DATASET / f"{prefix}traces.jsonl"
+    key_file = DATASET / f"{prefix}answer_key.jsonl"
+    with traces_file.open("w") as f:
         for t in traces:
             f.write(json.dumps(t) + "\n")
-    with (DATASET / "answer_key.jsonl").open("w") as f:
+    with key_file.open("w") as f:
         for k in keys:
             f.write(json.dumps(k) + "\n")
 
     n_fail = sum(1 for k in keys if k["overall"] == "Fail")
-    print(f"Wrote {len(traces)} traces to {DATASET / 'traces.jsonl'}")
-    print(f"Wrote answer key to {DATASET / 'answer_key.jsonl'}")
+    label = "validation set" if args.validation_set else "main set"
+    print(f"Wrote {len(traces)} traces ({label}) to {traces_file}")
+    print(f"Wrote answer key to {key_file}")
     print(f"Clean: {len(keys) - n_fail}  Failing: {n_fail}")
     print("\nTrue failure rates:")
     for mode in FAILURE_MODES:
         count = sum(1 for k in keys if mode in k["failures"])
         print(f"  {mode:24s} {count:3d}  ({count / len(keys):5.1%})")
+    if args.validation_set:
+        pos = sum(1 for k in keys if "unactionable_output" in k["failures"])
+        print(f"\nJudged mode balance: {pos} Fail / {len(keys) - pos} Pass")
 
 
 if __name__ == "__main__":

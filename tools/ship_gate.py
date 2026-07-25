@@ -41,7 +41,7 @@ def main():
                         help="minimum acceptable overall clean rate")
     args = parser.parse_args()
 
-    key = [json.loads(l) for l in KEY.open()]
+    key = [json.loads(l) for l in KEY.read_text().splitlines()]
     total = len(key)
     counts = {}
     for mode in SEVERITY:

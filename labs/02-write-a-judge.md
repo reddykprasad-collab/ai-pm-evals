@@ -73,6 +73,31 @@ Without that clarification, a judge flags them as vague. Yours should not.
 Two to four, drawn **only from the training split**. One clear pass, one clear
 fail, one borderline. The borderline example teaches the most.
 
+Get the train split and nothing else:
+
+```bash
+python3 tools/validate_judge.py --show-splits
+```
+
+That prints the 36 train traces with their acceptance criteria and true labels.
+Pick your examples from those IDs. Every other trace in the dataset is off
+limits, and Lab 3 measures your judge on data drawn from them.
+
+Write your picks into `my_fewshot.json` before drafting the prompt:
+
+```json
+{
+  "clear_pass": "T0xx",
+  "clear_fail": "T0xx",
+  "borderline": "T0xx",
+  "why_borderline": "One sentence on what makes this one a close call"
+}
+```
+
+Naming the borderline case and saying why is the part that does the work. If
+you cannot articulate what makes it close, your Pass and Fail definitions are
+not yet sharp enough to write a judge against.
+
 ```
 ### Example: PASS
 Criteria: ["Export row count equals on-screen row count",
